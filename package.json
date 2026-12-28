@@ -1,0 +1,15 @@
+{
+  "name": "logical-lan-plan",
+  "version": "1.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "description": "Logical LAN-PLAN — Tactische Netwerkplanning Minigame",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/lan/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

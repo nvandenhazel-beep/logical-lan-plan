@@ -1,0 +1,62 @@
+{
+  "deviceTypes": {
+    "pc": {
+      "label": "Werkstation (PC)",
+      "mdiGroup": "mdi",
+      "layer": 3,
+      "description": "Eindapparaat met een Ethernet-NIC (en optioneel RS232 voor console-beheer)."
+    },
+    "server": {
+      "label": "Server",
+      "mdiGroup": "mdi",
+      "layer": 3,
+      "description": "Centrale dienstverlener in het LAN met vast IPv4-adres en Default Gateway."
+    },
+    "switch": {
+      "label": "Layer-2 Switch (2960)",
+      "mdiGroup": "mdix",
+      "layer": 2,
+      "description": "Cisco Catalyst Layer-2 switch met access- en 802.1Q trunk-poorten."
+    },
+    "router": {
+      "label": "Router (ISR)",
+      "mdiGroup": "mdi",
+      "layer": 3,
+      "description": "Cisco router die gescheiden IP-subnets verbindt en als Default Gateway dient."
+    }
+  },
+  "cableTypes": {
+    "straight": {
+      "label": "Copper Straight-Through",
+      "shortLabel": "Straight-Through",
+      "media": "copper",
+      "color": "#111827",
+      "dash": "",
+      "hint": "Doorgetrokken zwarte kabel. Voor ongelijke apparaten (PC ↔ Switch, Router ↔ Switch)."
+    },
+    "crossover": {
+      "label": "Copper Cross-Over",
+      "shortLabel": "Cross-Over",
+      "media": "copper",
+      "color": "#111827",
+      "dash": "7 5",
+      "hint": "Gestippelde zwarte kabel. Voor gelijke apparaten zonder Auto-MDIX (Switch ↔ Switch, Router ↔ Router)."
+    },
+    "fiber": {
+      "label": "Fiber",
+      "shortLabel": "Fiber",
+      "media": "fiber",
+      "color": "#f97316",
+      "dash": "",
+      "hint": "Doorgetrokken oranje kabel. Voor optische SFP-poorten."
+    },
+    "console": {
+      "label": "Console",
+      "shortLabel": "Console",
+      "media": "console",
+      "color": "#0ea5e9",
+      "dash": "",
+      "hint": "Lichtblauwe rollover-kabel. Alleen tussen RS232 en Console-poort voor out-of-band beheer."
+    }
+  }
+}

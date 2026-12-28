@@ -1,0 +1,5244 @@
+[
+  {
+    "id": "w1-l1",
+    "worldId": "world-1",
+    "order": 1,
+    "requiresLevelId": null,
+    "title": "Eerste Patch",
+    "ccnaRef": "CCNA 1 · 1.5.7 / 4.7.1",
+    "maxMistakes": 3,
+    "unlockedControls": [
+      "cable"
+    ],
+    "availableCables": [
+      "straight"
+    ],
+    "devices": [
+      {
+        "id": "pc1",
+        "type": "pc",
+        "label": "PC-1",
+        "x": 18,
+        "y": 48,
+        "autoMdix": false,
+        "ip": "192.168.1.10/24",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "sw1",
+        "type": "switch",
+        "label": "SW1",
+        "x": 50,
+        "y": 48,
+        "autoMdix": false,
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true
+          },
+          {
+            "name": "Fa0/2",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "pc2",
+        "type": "pc",
+        "label": "PC-2",
+        "x": 82,
+        "y": 48,
+        "autoMdix": false,
+        "ip": "192.168.1.20/24",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      }
+    ],
+    "initialState": {
+      "cables": []
+    },
+    "objectives": [
+      {
+        "type": "ping_succeeds",
+        "from": "pc1",
+        "to": "pc2",
+        "label": "PC-1 kan PC-2 pingen via SW1"
+      }
+    ],
+    "starRules": {
+      "oneStarMaxMistakes": 2,
+      "twoStarsMaxMistakes": 1,
+      "threeStars": {
+        "maxMistakes": 0,
+        "noUnusedCables": true
+      }
+    },
+    "hints": [
+      "Kies de zwarte Copper Straight-Through kabel boven het veld en sleep van PC-1:Fa0 naar SW1:Fa0/1.",
+      "Verbind daarna ook PC-2:Fa0 met SW1:Fa0/2 en klik op Test verbinding."
+    ],
+    "referenceSolution": {
+      "cables": [
+        {
+          "from": "pc1:Fa0",
+          "to": "sw1:Fa0/1",
+          "type": "straight"
+        },
+        {
+          "from": "pc2:Fa0",
+          "to": "sw1:Fa0/2",
+          "type": "straight"
+        }
+      ]
+    },
+    "scenario": "Op de nieuwe werkpost van het 1e peloton staan beide PC's klaar om wachtroosters te delen. Copper Straight-Through verbindt ongelijke apparaten (PC ↔ Switch) op de juiste TX/RX-aders.",
+    "completionEffect": "PC-1 en PC-2 wisselen nu direct wachtroosters en dagrapporten uit via het lokale schakelbord.",
+    "missionGoal": "Sluit PC-1 en PC-2 met Copper Straight-Through aan op SW1."
+  },
+  {
+    "id": "w1-l2",
+    "worldId": "world-1",
+    "order": 2,
+    "requiresLevelId": "w1-l1",
+    "title": "Gelijke Apparaten",
+    "ccnaRef": "CCNA 1 · 4.6.5 / 4.7.1",
+    "maxMistakes": 3,
+    "missionGoal": "Patch PC-1 (Straight-Through) en koppel SW1 ↔ SW2 met Copper Cross-Over.",
+    "scenario": "Oudere switches SW1 en SW2 hebben geen Auto-MDIX. Tussen gelijke apparaten (Switch ↔ Switch) kruist Copper Cross-Over de zend- en ontvangstaders zodat beide zalen met elkaar praten.",
+    "completionEffect": "Beide pelotonszalen zijn via de Cross-Over uplink met elkaar verbonden zodat werkstations over en weer communiceren.",
+    "unlockedControls": [
+      "cable"
+    ],
+    "availableCables": [
+      "straight",
+      "crossover"
+    ],
+    "devices": [
+      {
+        "id": "pc1",
+        "type": "pc",
+        "label": "PC-1",
+        "x": 14,
+        "y": 48,
+        "autoMdix": false,
+        "ip": "192.168.1.10/24",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "sw1",
+        "type": "switch",
+        "label": "SW1",
+        "x": 38,
+        "y": 48,
+        "autoMdix": false,
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true
+          },
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "sw2",
+        "type": "switch",
+        "label": "SW2",
+        "x": 62,
+        "y": 48,
+        "autoMdix": false,
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true
+          },
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "pc2",
+        "type": "pc",
+        "label": "PC-2",
+        "x": 86,
+        "y": 48,
+        "autoMdix": false,
+        "ip": "192.168.1.20/24",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      }
+    ],
+    "initialState": {
+      "cables": [
+        {
+          "id": "c-pc2",
+          "from": "sw2:Fa0/1",
+          "to": "pc2:Fa0",
+          "type": "straight",
+          "locked": true
+        }
+      ]
+    },
+    "objectives": [
+      {
+        "type": "link_up",
+        "devices": [
+          "sw1",
+          "sw2"
+        ],
+        "cableType": "crossover",
+        "label": "Copper Cross-Over uplink tussen SW1 en SW2"
+      },
+      {
+        "type": "ping_succeeds",
+        "from": "pc1",
+        "to": "pc2",
+        "label": "PC-1 kan PC-2 pingen via SW1 en SW2"
+      }
+    ],
+    "starRules": {
+      "oneStarMaxMistakes": 2,
+      "twoStarsMaxMistakes": 1,
+      "threeStars": {
+        "maxMistakes": 0,
+        "noUnusedCables": true
+      }
+    },
+    "hints": [
+      "Verbind PC-1:Fa0 met SW1:Fa0/1 via Copper Straight-Through (ongelijke apparaten).",
+      "SW1 en SW2 zijn gelijke apparaten zonder Auto-MDIX: gebruik Copper Cross-Over tussen Gi0/1 en Gi0/1."
+    ],
+    "referenceSolution": {
+      "cables": [
+        {
+          "from": "pc1:Fa0",
+          "to": "sw1:Fa0/1",
+          "type": "straight"
+        },
+        {
+          "from": "sw1:Gi0/1",
+          "to": "sw2:Gi0/1",
+          "type": "crossover"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w1-l3",
+    "worldId": "world-1",
+    "order": 3,
+    "requiresLevelId": "w1-l2",
+    "title": "Optische Uplink",
+    "ccnaRef": "CCNA 1 · 4.5.1 / 4.7.1",
+    "maxMistakes": 3,
+    "missionGoal": "Sluit PC-1 (Straight-Through) aan op SW1 en leg Fiber naar SRV-1.",
+    "scenario": "Logserver SRV-1 staat aan de andere kant van de kazerne en gebruikt een optische SFP-poort. Een oranje Fiber-kabel overbrugt grotere afstanden zonder elektromagnetische storing.",
+    "completionEffect": "De meldkamer is nu via een storingsvrije optische glasvezellink gekoppeld aan logserver SRV-1.",
+    "unlockedControls": [
+      "cable"
+    ],
+    "availableCables": [
+      "straight",
+      "crossover",
+      "fiber"
+    ],
+    "devices": [
+      {
+        "id": "pc1",
+        "type": "pc",
+        "label": "PC-1",
+        "x": 18,
+        "y": 48,
+        "autoMdix": false,
+        "ip": "192.168.1.10/24",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "sw1",
+        "type": "switch",
+        "label": "SW1",
+        "x": 50,
+        "y": 48,
+        "autoMdix": false,
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true
+          },
+          {
+            "name": "SFP0/1",
+            "media": "fiber",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "srv1",
+        "type": "server",
+        "label": "SRV-1",
+        "x": 82,
+        "y": 48,
+        "autoMdix": false,
+        "ip": "192.168.1.50/24",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "SFP0",
+            "media": "fiber",
+            "adminUp": true
+          }
+        ]
+      }
+    ],
+    "initialState": {
+      "cables": []
+    },
+    "objectives": [
+      {
+        "type": "link_up",
+        "devices": [
+          "sw1",
+          "srv1"
+        ],
+        "cableType": "fiber",
+        "label": "Fiber link tussen SW1 en SRV-1"
+      },
+      {
+        "type": "ping_succeeds",
+        "from": "pc1",
+        "to": "srv1",
+        "label": "PC-1 kan SRV-1 pingen"
+      }
+    ],
+    "starRules": {
+      "oneStarMaxMistakes": 2,
+      "twoStarsMaxMistakes": 1,
+      "threeStars": {
+        "maxMistakes": 0,
+        "noUnusedCables": true
+      }
+    },
+    "hints": [
+      "Verbind PC-1:Fa0 met SW1:Fa0/1 met Copper Straight-Through.",
+      "SW1:SFP0/1 en SRV-1:SFP0 zijn optische poorten: kies de oranje Fiber kabel (toets 3)."
+    ],
+    "referenceSolution": {
+      "cables": [
+        {
+          "from": "pc1:Fa0",
+          "to": "sw1:Fa0/1",
+          "type": "straight"
+        },
+        {
+          "from": "sw1:SFP0/1",
+          "to": "srv1:SFP0",
+          "type": "fiber"
+        }
+      ]
+    }
+  },
+  {
+    "id": "w1-l4",
+    "worldId": "world-1",
+    "order": 4,
+    "requiresLevelId": "w1-l3",
+    "title": "Poorten Wakker",
+    "ccnaRef": "CCNA 1 · 2.5.5 / 2.9.1",
+    "maxMistakes": 3,
+    "unlockedControls": [
+      "cable",
+      "portPower"
+    ],
+    "availableCables": [
+      "straight",
+      "console"
+    ],
+    "devices": [
+      {
+        "id": "pcAdmin",
+        "type": "pc",
+        "label": "Beheer-PC",
+        "x": 33,
+        "y": 19,
+        "autoMdix": false,
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "RS232",
+            "media": "console",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "pc1",
+        "type": "pc",
+        "label": "PC-1",
+        "x": 18,
+        "y": 64,
+        "autoMdix": false,
+        "ip": "192.168.1.11/24",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "sw1",
+        "type": "switch",
+        "label": "SW1",
+        "x": 50,
+        "y": 64,
+        "autoMdix": false,
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Con0",
+            "media": "console",
+            "adminUp": true
+          },
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": false
+          },
+          {
+            "name": "Fa0/2",
+            "media": "copper",
+            "adminUp": true
+          },
+          {
+            "name": "Fa0/3",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "pc2",
+        "type": "pc",
+        "label": "PC-2",
+        "x": 82,
+        "y": 64,
+        "autoMdix": false,
+        "ip": "192.168.1.12/24",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      }
+    ],
+    "initialState": {
+      "cables": [
+        {
+          "id": "c-pc1",
+          "from": "pc1:Fa0",
+          "to": "sw1:Fa0/1",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c-pc2",
+          "from": "pc2:Fa0",
+          "to": "sw1:Fa0/2",
+          "type": "straight",
+          "locked": true
+        }
+      ]
+    },
+    "objectives": [
+      {
+        "type": "link_up",
+        "devices": [
+          "pcAdmin",
+          "sw1"
+        ],
+        "cableType": "console",
+        "label": "Console link Beheer-PC ↔ SW1 actief"
+      },
+      {
+        "type": "ping_succeeds",
+        "from": "pc1",
+        "to": "pc2",
+        "label": "PC-1 kan PC-2 pingen via SW1"
+      },
+      {
+        "type": "port_shutdown",
+        "port": "sw1:Fa0/3",
+        "label": "Ongebruikte poort SW1:Fa0/3 staat op shutdown"
+      }
+    ],
+    "starRules": {
+      "oneStarMaxMistakes": 2,
+      "twoStarsMaxMistakes": 1,
+      "threeStars": {
+        "maxMistakes": 0,
+        "noUnusedUpPorts": true
+      }
+    },
+    "hints": [
+      "Klik op switch SW1 om op het Catalyst front-panel Fa0/1 in te schakelen (UP) en ongebruikte poort Fa0/3 uit te zetten (shutdown).",
+      "Verbind Beheer-PC:RS232 met SW1:Con0 via de lichtblauwe Console kabel."
+    ],
+    "referenceSolution": {
+      "cables": [
+        {
+          "from": "pcAdmin:RS232",
+          "to": "sw1:Con0",
+          "type": "console"
+        }
+      ],
+      "portConfigs": {
+        "sw1:Fa0/1": {
+          "adminUp": true
+        },
+        "sw1:Fa0/3": {
+          "adminUp": false
+        }
+      }
+    },
+    "scenario": "Werkplek PC-1 ligt eruit en ongebruikte wandpoort Fa0/3 staat onbeveiligd open. Met de lichtblauwe Console-kabel beheer je SW1 lokaal en sluit je vrije poorten af.",
+    "completionEffect": "Beheer heeft veilig lokaal toegang tot SW1, beide werkplekken werken weer en de vrije wandpoort is afgesloten.",
+    "missionGoal": "Sluit Console aan op SW1, activeer Fa0/1 en zet vrije poort Fa0/3 uit."
+  },
+  {
+    "id": "w1-l5",
+    "worldId": "world-1",
+    "order": 5,
+    "requiresLevelId": "w1-l4",
+    "title": "Switch Beheer-IP",
+    "ccnaRef": "CCNA 1 · 2.7.6 / 2.9.1",
+    "maxMistakes": 3,
+    "unlockedControls": [
+      "ip"
+    ],
+    "availableCables": [],
+    "devices": [
+      {
+        "id": "pc1",
+        "type": "pc",
+        "label": "PC-1",
+        "x": 18,
+        "y": 50,
+        "autoMdix": true,
+        "ip": "192.168.10.10/24",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "sw1",
+        "type": "switch",
+        "label": "SW1",
+        "x": 50,
+        "y": 50,
+        "autoMdix": true,
+        "ip": "192.168.99.2/24",
+        "sviVlan": 1,
+        "gatewayLocked": true,
+        "ipPresets": [
+          "192.168.10.2/24",
+          "192.168.10.10/24",
+          "192.168.99.2/24",
+          "192.168.10.2/26"
+        ],
+        "ports": [
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true
+          },
+          {
+            "name": "Fa0/2",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "pc2",
+        "type": "pc",
+        "label": "PC-2",
+        "x": 82,
+        "y": 50,
+        "autoMdix": true,
+        "ip": "192.168.10.10/24",
+        "gatewayLocked": true,
+        "ipPresets": [
+          "192.168.10.20/24",
+          "192.168.10.10/24",
+          "192.168.20.20/24",
+          "192.168.10.2/24"
+        ],
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      }
+    ],
+    "initialState": {
+      "cables": [
+        {
+          "id": "c1",
+          "from": "pc1:Fa0",
+          "to": "sw1:Fa0/1",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c2",
+          "from": "pc2:Fa0",
+          "to": "sw1:Fa0/2",
+          "type": "straight",
+          "locked": true
+        }
+      ]
+    },
+    "objectives": [
+      {
+        "type": "ping_succeeds",
+        "from": "pc1",
+        "to": "sw1",
+        "label": "PC-1 kan SW1 (SVI VLAN 1) pingen"
+      },
+      {
+        "type": "ping_succeeds",
+        "from": "pc1",
+        "to": "pc2",
+        "label": "PC-1 kan PC-2 pingen zonder IP-conflict"
+      }
+    ],
+    "starRules": {
+      "oneStarMaxMistakes": 2,
+      "twoStarsMaxMistakes": 1,
+      "threeStars": {
+        "maxMistakes": 0
+      }
+    },
+    "hints": [
+      "PC-1 heeft 192.168.10.10/24. Geef SW1 een uniek adres in 192.168.10.0/24 (bijv. 192.168.10.2/24).",
+      "PC-2 staat nu op hetzelfde IP als PC-1 (conflict!). Zet PC-2 op 192.168.10.20/24."
+    ],
+    "referenceSolution": {
+      "deviceConfigs": {
+        "sw1": {
+          "ip": "192.168.10.2/24"
+        },
+        "pc2": {
+          "ip": "192.168.10.20/24"
+        }
+      }
+    },
+    "scenario": "Een verkeerd beheer-IP op SW1 en een dubbel IP op PC-2 verstoren het lokale netwerk. Geef elk apparaat een uniek adres binnen 192.168.10.0/24.",
+    "completionEffect": "Alle werkstations en het beheer-IP van SW1 reageren conflictloos, zodat de switch voortaan op afstand te monitoren is.",
+    "missionGoal": "Zet SW1 (SVI VLAN 1) en PC-2 conflictloos in 192.168.10.0/24."
+  },
+  {
+    "id": "w1-l6",
+    "worldId": "world-1",
+    "order": 6,
+    "requiresLevelId": "w1-l5",
+    "title": "Meesterproef Patchkast",
+    "ccnaRef": "CCNA 1 · 2.9.1 / 4.7.1",
+    "maxMistakes": 3,
+    "missionGoal": "Activeer SW1:Fa0/1, leg Cross-Over & Fiber en lijn het beheer-IP van SW1 uit.",
+    "scenario": "De complete patchkast van het peloton gaat live richting logserver SRV-1. Combineer bekabeling, poortbeheer en SVI-adressering om het hele LAN foutloos op te leveren.",
+    "completionEffect": "De volledige pelotonspatchkast draait stabiel met optische serverlink en op afstand beheerbare switch.",
+    "unlockedControls": [
+      "cable",
+      "portPower",
+      "ip"
+    ],
+    "availableCables": [
+      "straight",
+      "crossover",
+      "fiber"
+    ],
+    "devices": [
+      {
+        "id": "pc1",
+        "type": "pc",
+        "label": "PC-1",
+        "x": 14,
+        "y": 48,
+        "autoMdix": false,
+        "ip": "192.168.10.10/24",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "sw1",
+        "type": "switch",
+        "label": "SW1",
+        "x": 38,
+        "y": 48,
+        "autoMdix": false,
+        "ip": "192.168.99.2/24",
+        "sviVlan": 1,
+        "gatewayLocked": true,
+        "ipPresets": [
+          "192.168.10.2/24",
+          "192.168.99.2/24",
+          "192.168.10.10/24"
+        ],
+        "ports": [
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": false
+          },
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "sw2",
+        "type": "switch",
+        "label": "SW2",
+        "x": 62,
+        "y": 48,
+        "autoMdix": false,
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true
+          },
+          {
+            "name": "SFP0/1",
+            "media": "fiber",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "srv1",
+        "type": "server",
+        "label": "SRV-1",
+        "x": 86,
+        "y": 48,
+        "autoMdix": false,
+        "ip": "192.168.10.50/24",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "SFP0",
+            "media": "fiber",
+            "adminUp": true
+          }
+        ]
+      }
+    ],
+    "initialState": {
+      "cables": [
+        {
+          "id": "c-pc1",
+          "from": "pc1:Fa0",
+          "to": "sw1:Fa0/1",
+          "type": "straight",
+          "locked": true
+        }
+      ]
+    },
+    "objectives": [
+      {
+        "type": "link_up",
+        "devices": [
+          "sw1",
+          "sw2"
+        ],
+        "cableType": "crossover",
+        "label": "Copper Cross-Over tussen SW1 en SW2"
+      },
+      {
+        "type": "link_up",
+        "devices": [
+          "sw2",
+          "srv1"
+        ],
+        "cableType": "fiber",
+        "label": "Fiber uplink tussen SW2 en SRV-1"
+      },
+      {
+        "type": "ping_succeeds",
+        "from": "pc1",
+        "to": "srv1",
+        "label": "PC-1 kan SRV-1 pingen"
+      },
+      {
+        "type": "ping_succeeds",
+        "from": "pc1",
+        "to": "sw1",
+        "label": "PC-1 bereikt het beheer-IP van SW1"
+      }
+    ],
+    "starRules": {
+      "oneStarMaxMistakes": 2,
+      "twoStarsMaxMistakes": 1,
+      "threeStars": {
+        "maxMistakes": 0,
+        "noUnusedCables": true
+      }
+    },
+    "hints": [
+      "Zet SW1:Fa0/1 op UP in het tabblad Poortstatus en pas het SW1-adres in de Addressing Table aan naar 192.168.10.2/24.",
+      "Koppel SW1:Gi0/1 ↔ SW2:Gi0/1 met Copper Cross-Over en SW2:SFP0/1 ↔ SRV-1:SFP0 met Fiber."
+    ],
+    "referenceSolution": {
+      "cables": [
+        {
+          "from": "sw1:Gi0/1",
+          "to": "sw2:Gi0/1",
+          "type": "crossover"
+        },
+        {
+          "from": "sw2:SFP0/1",
+          "to": "srv1:SFP0",
+          "type": "fiber"
+        }
+      ],
+      "portConfigs": {
+        "sw1:Fa0/1": {
+          "adminUp": true
+        }
+      },
+      "deviceConfigs": {
+        "sw1": {
+          "ip": "192.168.10.2/24"
+        }
+      }
+    }
+  },
+  {
+    "id": "w2-l1",
+    "worldId": "world-2",
+    "order": 1,
+    "requiresLevelId": "w1-l6",
+    "title": "De Poort naar Buiten",
+    "ccnaRef": "CCNA 1 · 10.3.4",
+    "maxMistakes": 3,
+    "unlockedControls": [
+      "cable",
+      "portPower"
+    ],
+    "availableCables": [
+      "straight",
+      "crossover"
+    ],
+    "devices": [
+      {
+        "id": "pc1",
+        "type": "pc",
+        "label": "PC-A",
+        "x": 14,
+        "y": 38,
+        "autoMdix": false,
+        "ip": "192.168.1.10/24",
+        "gateway": "192.168.1.1",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "sw1",
+        "type": "switch",
+        "label": "SW-A",
+        "x": 32,
+        "y": 64,
+        "autoMdix": false,
+        "ports": [
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true
+          },
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "r1",
+        "type": "router",
+        "label": "R1",
+        "x": 50,
+        "y": 28,
+        "autoMdix": false,
+        "ports": [
+          {
+            "name": "Gi0/0",
+            "media": "copper",
+            "adminUp": false,
+            "ip": "192.168.1.1/24"
+          },
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": false,
+            "ip": "192.168.2.1/24"
+          }
+        ]
+      },
+      {
+        "id": "sw2",
+        "type": "switch",
+        "label": "SW-B",
+        "x": 68,
+        "y": 64,
+        "autoMdix": false,
+        "ports": [
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true
+          },
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "pc2",
+        "type": "pc",
+        "label": "PC-B",
+        "x": 86,
+        "y": 38,
+        "autoMdix": false,
+        "ip": "192.168.2.10/24",
+        "gateway": "192.168.2.1",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      }
+    ],
+    "initialState": {
+      "cables": [
+        {
+          "id": "c1",
+          "from": "pc1:Fa0",
+          "to": "sw1:Fa0/1",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c2",
+          "from": "pc2:Fa0",
+          "to": "sw2:Fa0/1",
+          "type": "straight",
+          "locked": true
+        }
+      ]
+    },
+    "objectives": [
+      {
+        "type": "ping_succeeds",
+        "from": "pc1",
+        "to": "pc2",
+        "label": "PC-A bereikt PC-B via router R1"
+      }
+    ],
+    "starRules": {
+      "oneStarMaxMistakes": 2,
+      "twoStarsMaxMistakes": 1,
+      "threeStars": {
+        "maxMistakes": 0,
+        "noUnusedCables": true
+      }
+    },
+    "hints": [
+      "Verbind SW-A:Gi0/1 met R1:Gi0/0 (192.168.1.1) en SW-B:Gi0/1 met R1:Gi0/1 (192.168.2.1) met Copper Straight-Through kabels.",
+      "Router-interfaces staan standaard uit: klik op R1 en zet Gi0/0 en Gi0/1 op UP (no shutdown)."
+    ],
+    "referenceSolution": {
+      "cables": [
+        {
+          "from": "sw1:Gi0/1",
+          "to": "r1:Gi0/0",
+          "type": "straight"
+        },
+        {
+          "from": "sw2:Gi0/1",
+          "to": "r1:Gi0/1",
+          "type": "straight"
+        }
+      ],
+      "portConfigs": {
+        "r1:Gi0/0": {
+          "adminUp": true
+        },
+        "r1:Gi0/1": {
+          "adminUp": true
+        }
+      }
+    },
+    "scenario": "Afdeling A (192.168.1.0/24) en Afdeling B (192.168.2.0/24) werken gescheiden, maar moeten nu oefenplannen delen. Router R1 koppelt beide LAN's op Laag 3.",
+    "completionEffect": "Beide afdelingen delen voortaan veilig oefenplannen over router R1 zonder elkaars lokale broadcastverkeer te belasten.",
+    "missionGoal": "Patch SW-A en SW-B aan router R1 en schakel Gi0/0 en Gi0/1 in."
+  },
+  {
+    "id": "w2-l2",
+    "worldId": "world-2",
+    "order": 2,
+    "requiresLevelId": "w2-l1",
+    "title": "Het Juiste Subnet",
+    "ccnaRef": "CCNA 1 · 10.4.3 / 11.4.1",
+    "maxMistakes": 3,
+    "missionGoal": "Zet PC-1 en SRV-1 in het juiste IP-subnet van hun eigen router-interface.",
+    "scenario": "Kabels en gateways staan al goed, maar twee apparaten kregen een IP uit het verkeerde subnet. Lijn elk host-IP uit met de routerpoort aan dezelfde kant van R1.",
+    "completionEffect": "Beide hosts zitten nu in het juiste IP-subnet achter hun eigen routerpoort en wisselen zonder omweg pakketten uit.",
+    "unlockedControls": [
+      "ip"
+    ],
+    "availableCables": [],
+    "devices": [
+      {
+        "id": "pc1",
+        "type": "pc",
+        "label": "PC-1",
+        "x": 15,
+        "y": 40,
+        "autoMdix": true,
+        "ip": "10.20.99.10/24",
+        "gateway": "10.20.1.1",
+        "gatewayLocked": true,
+        "ipPresets": [
+          "10.20.1.10/24",
+          "10.20.2.10/24",
+          "10.20.99.10/24"
+        ],
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "sw1",
+        "type": "switch",
+        "label": "SW1",
+        "x": 33,
+        "y": 64,
+        "autoMdix": true,
+        "ports": [
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true
+          },
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "r1",
+        "type": "router",
+        "label": "R1",
+        "x": 50,
+        "y": 28,
+        "autoMdix": true,
+        "ports": [
+          {
+            "name": "Gi0/0",
+            "media": "copper",
+            "adminUp": true,
+            "ip": "10.20.1.1/24",
+            "locked": true
+          },
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true,
+            "ip": "10.20.2.1/24",
+            "locked": true
+          }
+        ]
+      },
+      {
+        "id": "sw2",
+        "type": "switch",
+        "label": "SW2",
+        "x": 67,
+        "y": 64,
+        "autoMdix": true,
+        "ports": [
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true
+          },
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "srv1",
+        "type": "server",
+        "label": "SRV-1",
+        "x": 85,
+        "y": 40,
+        "autoMdix": true,
+        "ip": "10.20.1.50/24",
+        "gateway": "10.20.2.1",
+        "gatewayLocked": true,
+        "ipPresets": [
+          "10.20.2.50/24",
+          "10.20.1.50/24",
+          "10.20.99.50/24"
+        ],
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      }
+    ],
+    "initialState": {
+      "cables": [
+        {
+          "id": "c1",
+          "from": "pc1:Fa0",
+          "to": "sw1:Fa0/1",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c2",
+          "from": "sw1:Gi0/1",
+          "to": "r1:Gi0/0",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c3",
+          "from": "r1:Gi0/1",
+          "to": "sw2:Gi0/1",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c4",
+          "from": "sw2:Fa0/1",
+          "to": "srv1:Fa0",
+          "type": "straight",
+          "locked": true
+        }
+      ]
+    },
+    "objectives": [
+      {
+        "type": "ping_succeeds",
+        "from": "pc1",
+        "to": "srv1",
+        "label": "PC-1 kan SRV-1 bereiken via R1"
+      }
+    ],
+    "starRules": {
+      "oneStarMaxMistakes": 2,
+      "twoStarsMaxMistakes": 1,
+      "threeStars": {
+        "maxMistakes": 0
+      }
+    },
+    "hints": [
+      "Kijk naar R1:Gi0/0 (10.20.1.1/24): PC-1 hoort in 10.20.1.0/24 (10.20.1.10/24).",
+      "Kijk naar R1:Gi0/1 (10.20.2.1/24): SRV-1 hoort in 10.20.2.0/24 (10.20.2.50/24)."
+    ],
+    "referenceSolution": {
+      "deviceConfigs": {
+        "pc1": {
+          "ip": "10.20.1.10/24"
+        },
+        "srv1": {
+          "ip": "10.20.2.50/24"
+        }
+      }
+    }
+  },
+  {
+    "id": "w2-l3",
+    "worldId": "world-2",
+    "order": 3,
+    "requiresLevelId": "w2-l2",
+    "title": "De Juiste Gateway",
+    "ccnaRef": "CCNA 1 · 10.4.3",
+    "maxMistakes": 3,
+    "unlockedControls": [
+      "ip"
+    ],
+    "availableCables": [],
+    "devices": [
+      {
+        "id": "pc1",
+        "type": "pc",
+        "label": "PC-1",
+        "x": 15,
+        "y": 40,
+        "autoMdix": true,
+        "ip": "10.0.1.10/24",
+        "gateway": "10.0.2.1",
+        "ipLocked": true,
+        "gatewayPresets": [
+          "10.0.1.1",
+          "10.0.2.1",
+          "10.0.1.254"
+        ],
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "sw1",
+        "type": "switch",
+        "label": "SW1",
+        "x": 33,
+        "y": 64,
+        "autoMdix": true,
+        "ports": [
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true
+          },
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "r1",
+        "type": "router",
+        "label": "R1",
+        "x": 50,
+        "y": 28,
+        "autoMdix": true,
+        "ports": [
+          {
+            "name": "Gi0/0",
+            "media": "copper",
+            "adminUp": true,
+            "ip": "10.0.1.1/24",
+            "locked": true
+          },
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true,
+            "ip": "10.0.2.1/24",
+            "locked": true
+          }
+        ]
+      },
+      {
+        "id": "sw2",
+        "type": "switch",
+        "label": "SW2",
+        "x": 67,
+        "y": 64,
+        "autoMdix": true,
+        "ports": [
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true
+          },
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "srv1",
+        "type": "server",
+        "label": "SRV-1",
+        "x": 85,
+        "y": 40,
+        "autoMdix": true,
+        "ip": "10.0.2.50/24",
+        "gateway": "",
+        "ipLocked": true,
+        "gatewayPresets": [
+          "10.0.2.1",
+          "10.0.1.1",
+          "10.0.2.254"
+        ],
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      }
+    ],
+    "initialState": {
+      "cables": [
+        {
+          "id": "c1",
+          "from": "pc1:Fa0",
+          "to": "sw1:Fa0/1",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c2",
+          "from": "sw1:Gi0/1",
+          "to": "r1:Gi0/0",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c3",
+          "from": "r1:Gi0/1",
+          "to": "sw2:Gi0/1",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c4",
+          "from": "sw2:Fa0/1",
+          "to": "srv1:Fa0",
+          "type": "straight",
+          "locked": true
+        }
+      ]
+    },
+    "objectives": [
+      {
+        "type": "ping_succeeds",
+        "from": "pc1",
+        "to": "srv1",
+        "label": "PC-1 kan SRV-1 pingen (inclusief retourverkeer)"
+      }
+    ],
+    "starRules": {
+      "oneStarMaxMistakes": 2,
+      "twoStarsMaxMistakes": 1,
+      "threeStars": {
+        "maxMistakes": 0
+      }
+    },
+    "hints": [
+      "Klik op R1 om te zien welk IP op Gi0/0 (10.0.1.1) en Gi0/1 (10.0.2.1) staat.",
+      "De Default Gateway van elk apparaat moet in zijn eigen subnet liggen: 10.0.1.1 voor PC-1 en 10.0.2.1 voor SRV-1."
+    ],
+    "referenceSolution": {
+      "deviceConfigs": {
+        "pc1": {
+          "gateway": "10.0.1.1"
+        },
+        "srv1": {
+          "gateway": "10.0.2.1"
+        }
+      }
+    },
+    "scenario": "Alle kabels en IP-adressen kloppen, maar pings blijven zonder antwoord. Elke host heeft de router-interface in zijn eigen subnet als uitgang nodig.",
+    "completionEffect": "Zowel aanvragen als antwoorden vinden nu foutloos hun weg door de Default Gateway tussen werkplek en server.",
+    "missionGoal": "Stel op PC-1 en SRV-1 de juiste Default Gateway in."
+  },
+  {
+    "id": "w2-l4",
+    "worldId": "world-2",
+    "order": 4,
+    "requiresLevelId": "w2-l3",
+    "title": "Switch op Afstand",
+    "ccnaRef": "CCNA 1 · 10.4.3",
+    "maxMistakes": 3,
+    "missionGoal": "Activeer R1:Gi0/1 en geef switch SW1 zijn Default Gateway (192.168.10.1).",
+    "scenario": "Beheerserver SRV-1 zit in een ander subnet dan switch SW1. Zonder eigen Default Gateway kan een switch geen beheerantwoorden terugsturen over router R1.",
+    "completionEffect": "Switch SW1 beantwoordt voortaan ook beheerverkeer vanuit het andere subnet via zijn Default Gateway.",
+    "unlockedControls": [
+      "portPower",
+      "ip"
+    ],
+    "availableCables": [],
+    "devices": [
+      {
+        "id": "pc1",
+        "type": "pc",
+        "label": "PC-1",
+        "x": 14,
+        "y": 42,
+        "autoMdix": true,
+        "ip": "192.168.10.10/24",
+        "gateway": "192.168.10.1",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "sw1",
+        "type": "switch",
+        "label": "SW1",
+        "x": 33,
+        "y": 64,
+        "autoMdix": true,
+        "ip": "192.168.10.2/24",
+        "gateway": "",
+        "sviVlan": 1,
+        "ipLocked": true,
+        "gatewayPresets": [
+          "192.168.10.1",
+          "192.168.20.1",
+          "192.168.10.254"
+        ],
+        "ports": [
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true
+          },
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "r1",
+        "type": "router",
+        "label": "R1",
+        "x": 52,
+        "y": 28,
+        "autoMdix": true,
+        "ports": [
+          {
+            "name": "Gi0/0",
+            "media": "copper",
+            "adminUp": true,
+            "ip": "192.168.10.1/24"
+          },
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": false,
+            "ip": "192.168.20.1/24"
+          }
+        ]
+      },
+      {
+        "id": "sw2",
+        "type": "switch",
+        "label": "SW2",
+        "x": 70,
+        "y": 64,
+        "autoMdix": true,
+        "ports": [
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true
+          },
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "srv1",
+        "type": "server",
+        "label": "SRV-1",
+        "x": 86,
+        "y": 42,
+        "autoMdix": true,
+        "ip": "192.168.20.50/24",
+        "gateway": "192.168.20.1",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      }
+    ],
+    "initialState": {
+      "cables": [
+        {
+          "id": "c1",
+          "from": "pc1:Fa0",
+          "to": "sw1:Fa0/1",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c2",
+          "from": "sw1:Gi0/1",
+          "to": "r1:Gi0/0",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c3",
+          "from": "r1:Gi0/1",
+          "to": "sw2:Gi0/1",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c4",
+          "from": "sw2:Fa0/1",
+          "to": "srv1:Fa0",
+          "type": "straight",
+          "locked": true
+        }
+      ]
+    },
+    "objectives": [
+      {
+        "type": "ping_succeeds",
+        "from": "srv1",
+        "to": "sw1",
+        "label": "SRV-1 bereikt het beheer-IP van SW1 over R1"
+      }
+    ],
+    "starRules": {
+      "oneStarMaxMistakes": 2,
+      "twoStarsMaxMistakes": 1,
+      "threeStars": {
+        "maxMistakes": 0
+      }
+    },
+    "hints": [
+      "Zet R1:Gi0/1 op UP in het tabblad Poortstatus (klik op R1).",
+      "Stel de Default Gateway van SW1 in op 192.168.10.1 (de routerpoort in het subnet van SW1)."
+    ],
+    "referenceSolution": {
+      "portConfigs": {
+        "r1:Gi0/1": {
+          "adminUp": true
+        }
+      },
+      "deviceConfigs": {
+        "sw1": {
+          "gateway": "192.168.10.1"
+        }
+      }
+    }
+  },
+  {
+    "id": "w2-l5",
+    "worldId": "world-2",
+    "order": 5,
+    "requiresLevelId": "w2-l4",
+    "title": "Storing op Drie Lagen",
+    "ccnaRef": "CCNA 1 · 9.2.9 / 13.3.1",
+    "maxMistakes": 3,
+    "unlockedControls": [
+      "cable",
+      "portPower",
+      "ip"
+    ],
+    "availableCables": [
+      "straight",
+      "crossover"
+    ],
+    "devices": [
+      {
+        "id": "pc1",
+        "type": "pc",
+        "label": "PC-1",
+        "x": 15,
+        "y": 42,
+        "autoMdix": false,
+        "ip": "172.16.1.10/24",
+        "gateway": "172.16.1.1",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "sw1",
+        "type": "switch",
+        "label": "SW1",
+        "x": 34,
+        "y": 64,
+        "autoMdix": false,
+        "ports": [
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true
+          },
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "r1",
+        "type": "router",
+        "label": "R1",
+        "x": 52,
+        "y": 28,
+        "autoMdix": false,
+        "ports": [
+          {
+            "name": "Gi0/0",
+            "media": "copper",
+            "adminUp": true,
+            "ip": "172.16.1.1/24"
+          },
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": false,
+            "ip": "172.16.2.1/24"
+          }
+        ]
+      },
+      {
+        "id": "sw2",
+        "type": "switch",
+        "label": "SW2",
+        "x": 70,
+        "y": 64,
+        "autoMdix": false,
+        "ports": [
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true
+          },
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "srv1",
+        "type": "server",
+        "label": "SRV-1",
+        "x": 86,
+        "y": 42,
+        "autoMdix": false,
+        "ip": "172.16.2.20/24",
+        "gateway": "172.16.1.1",
+        "ipLocked": true,
+        "gatewayPresets": [
+          "172.16.2.1",
+          "172.16.1.1",
+          "172.16.2.254"
+        ],
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      }
+    ],
+    "initialState": {
+      "cables": [
+        {
+          "id": "c-bad",
+          "from": "pc1:Fa0",
+          "to": "sw1:Fa0/1",
+          "type": "crossover",
+          "locked": false
+        },
+        {
+          "id": "c2",
+          "from": "sw1:Gi0/1",
+          "to": "r1:Gi0/0",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c3",
+          "from": "r1:Gi0/1",
+          "to": "sw2:Gi0/1",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c4",
+          "from": "sw2:Fa0/1",
+          "to": "srv1:Fa0",
+          "type": "straight",
+          "locked": true
+        }
+      ]
+    },
+    "objectives": [
+      {
+        "type": "ping_succeeds",
+        "from": "pc1",
+        "to": "srv1",
+        "label": "PC-1 bereikt SRV-1 zonder fouten op L1/L2/L3"
+      }
+    ],
+    "starRules": {
+      "oneStarMaxMistakes": 2,
+      "twoStarsMaxMistakes": 1,
+      "threeStars": {
+        "maxMistakes": 0,
+        "noUnusedCables": true
+      }
+    },
+    "hints": [
+      "Fout 1 (L1): Tussen PC-1 en SW1 zit nu een Copper Cross-Over kabel; vervang die door Copper Straight-Through.",
+      "Fout 2 & 3: Zet R1:Gi0/1 op UP (no shutdown) en corrigeer de Default Gateway van SRV-1 naar 172.16.2.1."
+    ],
+    "referenceSolution": {
+      "cables": [
+        {
+          "from": "pc1:Fa0",
+          "to": "sw1:Fa0/1",
+          "type": "straight"
+        }
+      ],
+      "portConfigs": {
+        "r1:Gi0/1": {
+          "adminUp": true
+        }
+      },
+      "deviceConfigs": {
+        "srv1": {
+          "gateway": "172.16.2.1"
+        }
+      }
+    },
+    "scenario": "Na gehaaste noodreparaties is de verbinding tussen commandopost en SRV-1 uitgevallen. Controleer de keten laag voor laag vóór je test.",
+    "completionEffect": "De storing is op alle drie de OSI-lagen verholpen en de commandopost heeft weer directe verbinding met de server.",
+    "missionGoal": "Herstel de verkeerde kabel (L1), zet R1:Gi0/1 UP en corrigeer SRV-1's Gateway."
+  },
+  {
+    "id": "w2-l6",
+    "worldId": "world-2",
+    "order": 6,
+    "requiresLevelId": "w2-l5",
+    "title": "Meesterproef Routering",
+    "ccnaRef": "CCNA 1 · 10.4.3 / 13.3.2",
+    "maxMistakes": 3,
+    "unlockedControls": [
+      "cable",
+      "portPower",
+      "ip"
+    ],
+    "availableCables": [
+      "straight",
+      "crossover"
+    ],
+    "devices": [
+      {
+        "id": "pc1",
+        "type": "pc",
+        "label": "PC-1",
+        "x": 14,
+        "y": 42,
+        "autoMdix": false,
+        "ip": "192.168.10.10/24",
+        "gateway": "192.168.10.1",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "sw1",
+        "type": "switch",
+        "label": "SW1",
+        "x": 33,
+        "y": 64,
+        "autoMdix": false,
+        "ip": "192.168.10.2/24",
+        "gateway": "",
+        "sviVlan": 1,
+        "ipLocked": true,
+        "gatewayPresets": [
+          "192.168.10.1",
+          "192.168.20.1",
+          "192.168.10.254"
+        ],
+        "ports": [
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true
+          },
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "r1",
+        "type": "router",
+        "label": "R1",
+        "x": 52,
+        "y": 28,
+        "autoMdix": false,
+        "ports": [
+          {
+            "name": "Gi0/0",
+            "media": "copper",
+            "adminUp": false,
+            "ip": "192.168.10.1/24"
+          },
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": false,
+            "ip": "192.168.20.1/24"
+          }
+        ]
+      },
+      {
+        "id": "sw2",
+        "type": "switch",
+        "label": "SW2",
+        "x": 70,
+        "y": 64,
+        "autoMdix": false,
+        "ports": [
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true
+          },
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "srv1",
+        "type": "server",
+        "label": "SRV-1",
+        "x": 86,
+        "y": 42,
+        "autoMdix": false,
+        "ip": "192.168.20.50/24",
+        "gateway": "192.168.20.1",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      }
+    ],
+    "initialState": {
+      "cables": [
+        {
+          "id": "c1",
+          "from": "pc1:Fa0",
+          "to": "sw1:Fa0/1",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c4",
+          "from": "sw2:Fa0/1",
+          "to": "srv1:Fa0",
+          "type": "straight",
+          "locked": true
+        }
+      ]
+    },
+    "objectives": [
+      {
+        "type": "ping_succeeds",
+        "from": "srv1",
+        "to": "pc1",
+        "label": "SRV-1 bereikt PC-1"
+      },
+      {
+        "type": "ping_succeeds",
+        "from": "srv1",
+        "to": "sw1",
+        "label": "SRV-1 bereikt beheer-IP van SW1 over R1"
+      }
+    ],
+    "starRules": {
+      "oneStarMaxMistakes": 2,
+      "twoStarsMaxMistakes": 1,
+      "threeStars": {
+        "maxMistakes": 0,
+        "noUnusedCables": true
+      }
+    },
+    "hints": [
+      "Patch beide switches aan R1 met Copper Straight-Through kabels en schakel R1:Gi0/0 en R1:Gi0/1 in.",
+      "Zonder ip default-gateway (192.168.10.1) kan SW1 niet antwoorden op pings vanuit het andere subnet (192.168.20.0/24)."
+    ],
+    "referenceSolution": {
+      "cables": [
+        {
+          "from": "sw1:Gi0/1",
+          "to": "r1:Gi0/0",
+          "type": "straight"
+        },
+        {
+          "from": "sw2:Gi0/1",
+          "to": "r1:Gi0/1",
+          "type": "straight"
+        }
+      ],
+      "portConfigs": {
+        "r1:Gi0/0": {
+          "adminUp": true
+        },
+        "r1:Gi0/1": {
+          "adminUp": true
+        }
+      },
+      "deviceConfigs": {
+        "sw1": {
+          "gateway": "192.168.10.1"
+        }
+      }
+    },
+    "scenario": "Beheerserver SRV-1 moet over router R1 zowel PC-1 als switch SW1 op afstand bewaken. Breng bekabeling, interfaces en gateways in één ronde op orde.",
+    "completionEffect": "De beheerserver monitort nu zowel de werkstations als de afgelegen switch SW1 zonder fysiek bezoek aan de patchkast.",
+    "missionGoal": "Patch SW1 & SW2 aan R1, activeer beide routerpoorten en stel SW1's Gateway in."
+  },
+  {
+    "id": "w3-l1",
+    "worldId": "world-3",
+    "order": 1,
+    "requiresLevelId": "w2-l6",
+    "title": "In Tweeën Knippen",
+    "ccnaRef": "CCNA 1 · 11.5.5",
+    "maxMistakes": 3,
+    "unlockedControls": [
+      "subnet"
+    ],
+    "availableCables": [],
+    "vlsmSpec": {
+      "baseCidr": "192.168.10.0/24",
+      "slots": [
+        {
+          "id": "lanA",
+          "label": "LAN-A",
+          "neededHosts": 100,
+          "color": "#265c99"
+        },
+        {
+          "id": "lanB",
+          "label": "LAN-B",
+          "neededHosts": 100,
+          "color": "#0e746d"
+        }
+      ]
+    },
+    "devices": [
+      {
+        "id": "pc1",
+        "type": "pc",
+        "label": "PC-A",
+        "x": 16,
+        "y": 42,
+        "autoMdix": true,
+        "subnetSlot": "lanA",
+        "hostOffset": 10,
+        "gateway": "slot:lanA:1",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "sw1",
+        "type": "switch",
+        "label": "SW-A",
+        "x": 34,
+        "y": 64,
+        "autoMdix": true,
+        "ports": [
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true
+          },
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "r1",
+        "type": "router",
+        "label": "R1",
+        "x": 50,
+        "y": 28,
+        "autoMdix": true,
+        "ports": [
+          {
+            "name": "Gi0/0",
+            "media": "copper",
+            "adminUp": true,
+            "subnetSlot": "lanA",
+            "hostOffset": 1,
+            "locked": true
+          },
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true,
+            "subnetSlot": "lanB",
+            "hostOffset": 1,
+            "locked": true
+          }
+        ]
+      },
+      {
+        "id": "sw2",
+        "type": "switch",
+        "label": "SW-B",
+        "x": 66,
+        "y": 64,
+        "autoMdix": true,
+        "ports": [
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true
+          },
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "pc2",
+        "type": "pc",
+        "label": "PC-B",
+        "x": 84,
+        "y": 42,
+        "autoMdix": true,
+        "subnetSlot": "lanB",
+        "hostOffset": 10,
+        "gateway": "slot:lanB:1",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      }
+    ],
+    "initialState": {
+      "cables": [
+        {
+          "id": "c1",
+          "from": "pc1:Fa0",
+          "to": "sw1:Fa0/1",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c2",
+          "from": "sw1:Gi0/1",
+          "to": "r1:Gi0/0",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c3",
+          "from": "r1:Gi0/1",
+          "to": "sw2:Gi0/1",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c4",
+          "from": "sw2:Fa0/1",
+          "to": "pc2:Fa0",
+          "type": "straight",
+          "locked": true
+        }
+      ],
+      "subnetBlocks": {
+        "lanA": {
+          "offset": 0,
+          "prefix": 25
+        }
+      }
+    },
+    "objectives": [
+      {
+        "type": "vlsm_valid",
+        "label": "LAN-A en LAN-B passen zonder overlap in 192.168.10.0/24"
+      },
+      {
+        "type": "ping_succeeds",
+        "from": "pc1",
+        "to": "pc2",
+        "label": "PC-A kan PC-B pingen via R1"
+      }
+    ],
+    "starRules": {
+      "oneStarMaxMistakes": 2,
+      "twoStarsMaxMistakes": 1,
+      "threeStars": {
+        "maxMistakes": 0,
+        "optimalVlsm": true
+      }
+    },
+    "hints": [
+      "LAN-A gebruikt al 192.168.10.0/25 (.0 t/m .127). Klik op het slot LAN-B.",
+      "Kies /25 (126h) en klik rechts op de balk (vanaf .128) om LAN-B op 192.168.10.128/25 te plaatsen."
+    ],
+    "referenceSolution": {
+      "subnetBlocks": {
+        "lanA": {
+          "offset": 0,
+          "prefix": 25
+        },
+        "lanB": {
+          "offset": 128,
+          "prefix": 25
+        }
+      }
+    },
+    "scenario": "Met 1 extra subnet-bit splits je een /24-netwerk in twee /25-helften van elk 126 hosts. LAN-A staat al klaar als voorbeeld — klik op LAN-B en vul de tweede helft in.",
+    "completionEffect": "Beide zalen draaien nu elk op een eigen /25-subnet met ruimte voor 126 apparaten en onderlinge routering via R1.",
+    "workedExample": true,
+    "missionGoal": "Bekijk het voorbeeld LAN-A (.0/25) en plaats LAN-B op de tweede helft."
+  },
+  {
+    "id": "w3-l2",
+    "worldId": "world-3",
+    "order": 2,
+    "requiresLevelId": "w3-l1",
+    "title": "Vier Afdelingen",
+    "ccnaRef": "CCNA 1 · 11.7.5",
+    "maxMistakes": 3,
+    "unlockedControls": [
+      "subnet"
+    ],
+    "availableCables": [],
+    "vlsmSpec": {
+      "baseCidr": "192.168.20.0/24",
+      "slots": [
+        {
+          "id": "s1",
+          "label": "Staf",
+          "neededHosts": 50,
+          "color": "#265c99"
+        },
+        {
+          "id": "s2",
+          "label": "Peloton",
+          "neededHosts": 45,
+          "color": "#0e746d"
+        },
+        {
+          "id": "s3",
+          "label": "Logistiek",
+          "neededHosts": 40,
+          "color": "#c26d1f"
+        },
+        {
+          "id": "s4",
+          "label": "Beheer",
+          "neededHosts": 35,
+          "color": "#2d6a4f"
+        }
+      ]
+    },
+    "devices": [
+      {
+        "id": "pc1",
+        "type": "pc",
+        "label": "PC-Staf",
+        "x": 16,
+        "y": 42,
+        "autoMdix": true,
+        "subnetSlot": "s1",
+        "hostOffset": 10,
+        "gateway": "slot:s1:1",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "sw1",
+        "type": "switch",
+        "label": "SW-Staf",
+        "x": 34,
+        "y": 64,
+        "autoMdix": true,
+        "ports": [
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true
+          },
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "r1",
+        "type": "router",
+        "label": "R1",
+        "x": 50,
+        "y": 28,
+        "autoMdix": true,
+        "ports": [
+          {
+            "name": "Gi0/0",
+            "media": "copper",
+            "adminUp": true,
+            "subnetSlot": "s1",
+            "hostOffset": 1,
+            "locked": true
+          },
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true,
+            "subnetSlot": "s4",
+            "hostOffset": 1,
+            "locked": true
+          }
+        ]
+      },
+      {
+        "id": "sw2",
+        "type": "switch",
+        "label": "SW-Beheer",
+        "x": 66,
+        "y": 64,
+        "autoMdix": true,
+        "ports": [
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true
+          },
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "srv1",
+        "type": "server",
+        "label": "SRV-Beheer",
+        "x": 84,
+        "y": 42,
+        "autoMdix": true,
+        "subnetSlot": "s4",
+        "hostOffset": 10,
+        "gateway": "slot:s4:1",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      }
+    ],
+    "initialState": {
+      "cables": [
+        {
+          "id": "c1",
+          "from": "pc1:Fa0",
+          "to": "sw1:Fa0/1",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c2",
+          "from": "sw1:Gi0/1",
+          "to": "r1:Gi0/0",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c3",
+          "from": "r1:Gi0/1",
+          "to": "sw2:Gi0/1",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c4",
+          "from": "sw2:Fa0/1",
+          "to": "srv1:Fa0",
+          "type": "straight",
+          "locked": true
+        }
+      ],
+      "subnetBlocks": {}
+    },
+    "objectives": [
+      {
+        "type": "vlsm_valid",
+        "label": "Alle 4 afdelingen passen zonder overlap in 192.168.20.0/24"
+      },
+      {
+        "type": "ping_succeeds",
+        "from": "pc1",
+        "to": "srv1",
+        "label": "PC-Staf bereikt SRV-Beheer via R1"
+      }
+    ],
+    "starRules": {
+      "oneStarMaxMistakes": 2,
+      "twoStarsMaxMistakes": 1,
+      "threeStars": {
+        "maxMistakes": 0,
+        "optimalVlsm": true
+      }
+    },
+    "hints": [
+      "Een /26-blok is 64 adressen groot (62 bruikbare hosts). In een /24 passen precies vier /26-blokken.",
+      "Klik ze op .0/26, .64/26, .128/26 en .192/26."
+    ],
+    "referenceSolution": {
+      "subnetBlocks": {
+        "s1": {
+          "offset": 0,
+          "prefix": 26
+        },
+        "s2": {
+          "offset": 64,
+          "prefix": 26
+        },
+        "s3": {
+          "offset": 128,
+          "prefix": 26
+        },
+        "s4": {
+          "offset": 192,
+          "prefix": 26
+        }
+      }
+    },
+    "scenario": "Staf, Peloton, Logistiek en Beheer krijgen elk een eigen kwart van 192.168.20.0/24. Met 2 geleende subnet-bits ontstaan precies vier /26-blokken van 64 adressen.",
+    "completionEffect": "Alle vier de afdelingen beschikken nu over een overzichtelijk, gescheiden /26-netwerk en bereiken de beheerserver via R1.",
+    "missionGoal": "Verdeel 192.168.20.0/24 in vier conflictloze /26-subnets (elk 62 hosts)."
+  },
+  {
+    "id": "w3-l3",
+    "worldId": "world-3",
+    "order": 3,
+    "requiresLevelId": "w3-l2",
+    "title": "Op Maat Snijden (VLSM)",
+    "ccnaRef": "CCNA 1 · 11.9.3",
+    "maxMistakes": 3,
+    "unlockedControls": [
+      "subnet"
+    ],
+    "availableCables": [],
+    "vlsmSpec": {
+      "baseCidr": "192.168.30.0/24",
+      "slots": [
+        {
+          "id": "staf",
+          "label": "Staf",
+          "neededHosts": 50,
+          "color": "#265c99"
+        },
+        {
+          "id": "peloton",
+          "label": "Peloton",
+          "neededHosts": 22,
+          "color": "#0e746d"
+        },
+        {
+          "id": "beheer",
+          "label": "Beheer",
+          "neededHosts": 10,
+          "color": "#c26d1f"
+        }
+      ]
+    },
+    "devices": [
+      {
+        "id": "pc1",
+        "type": "pc",
+        "label": "PC-Staf",
+        "x": 16,
+        "y": 42,
+        "autoMdix": true,
+        "subnetSlot": "staf",
+        "hostOffset": 10,
+        "gateway": "slot:staf:1",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "sw1",
+        "type": "switch",
+        "label": "SW-Staf",
+        "x": 34,
+        "y": 64,
+        "autoMdix": true,
+        "ports": [
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true
+          },
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "r1",
+        "type": "router",
+        "label": "R1",
+        "x": 50,
+        "y": 28,
+        "autoMdix": true,
+        "ports": [
+          {
+            "name": "Gi0/0",
+            "media": "copper",
+            "adminUp": true,
+            "subnetSlot": "staf",
+            "hostOffset": 1,
+            "locked": true
+          },
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true,
+            "subnetSlot": "peloton",
+            "hostOffset": 1,
+            "locked": true
+          }
+        ]
+      },
+      {
+        "id": "sw2",
+        "type": "switch",
+        "label": "SW-Pel",
+        "x": 66,
+        "y": 64,
+        "autoMdix": true,
+        "ports": [
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true
+          },
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "pc2",
+        "type": "pc",
+        "label": "PC-Peloton",
+        "x": 84,
+        "y": 42,
+        "autoMdix": true,
+        "subnetSlot": "peloton",
+        "hostOffset": 10,
+        "gateway": "slot:peloton:1",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      }
+    ],
+    "initialState": {
+      "cables": [
+        {
+          "id": "c1",
+          "from": "pc1:Fa0",
+          "to": "sw1:Fa0/1",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c2",
+          "from": "sw1:Gi0/1",
+          "to": "r1:Gi0/0",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c3",
+          "from": "r1:Gi0/1",
+          "to": "sw2:Gi0/1",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c4",
+          "from": "sw2:Fa0/1",
+          "to": "pc2:Fa0",
+          "type": "straight",
+          "locked": true
+        }
+      ],
+      "subnetBlocks": {}
+    },
+    "objectives": [
+      {
+        "type": "vlsm_valid",
+        "label": "Staf, Peloton en Beheer hebben passende VLSM-blokken zonder overlap"
+      },
+      {
+        "type": "ping_succeeds",
+        "from": "pc1",
+        "to": "pc2",
+        "label": "PC-Staf kan PC-Peloton pingen via R1"
+      }
+    ],
+    "starRules": {
+      "oneStarMaxMistakes": 2,
+      "twoStarsMaxMistakes": 1,
+      "threeStars": {
+        "maxMistakes": 0,
+        "optimalVlsm": true
+      }
+    },
+    "hints": [
+      "Kies per afdeling het kleinst passende masker: 50 hosts → /26 (62), 22 hosts → /27 (30), 10 hosts → /28 (14).",
+      "Optimale indeling: Staf op .0/26, Peloton op .64/27 en Beheer op .96/28."
+    ],
+    "referenceSolution": {
+      "subnetBlocks": {
+        "staf": {
+          "offset": 0,
+          "prefix": 26
+        },
+        "peloton": {
+          "offset": 64,
+          "prefix": 27
+        },
+        "beheer": {
+          "offset": 96,
+          "prefix": 28
+        }
+      }
+    },
+    "scenario": "Ongelijke afdelingen verspillen ruimte bij vaste blokgroottes. Met VLSM geef je Staf, Veldpost en Beheer elk het kleinst passende subnet zonder overlap.",
+    "completionEffect": "Elke afdeling heeft exact voldoende IP-adressen zonder verspilling, terwijl de resterende ruimte in 192.168.30.0/24 beschikbaar blijft.",
+    "missionGoal": "Snijd drie subnets op maat van groot naar klein (/26, /27 en /28)."
+  },
+  {
+    "id": "w3-l4",
+    "worldId": "world-3",
+    "order": 4,
+    "requiresLevelId": "w3-l3",
+    "title": "Point-to-Point /30",
+    "ccnaRef": "CCNA 1 · 11.10.1",
+    "maxMistakes": 3,
+    "unlockedControls": [
+      "cable",
+      "subnet"
+    ],
+    "availableCables": [
+      "straight",
+      "crossover"
+    ],
+    "vlsmSpec": {
+      "baseCidr": "10.20.0.0/24",
+      "slots": [
+        {
+          "id": "staf",
+          "label": "LAN Staf",
+          "neededHosts": 50,
+          "color": "#265c99"
+        },
+        {
+          "id": "veld",
+          "label": "LAN Veldpost",
+          "neededHosts": 20,
+          "color": "#0e746d"
+        },
+        {
+          "id": "wan",
+          "label": "Link R1↔R2",
+          "neededHosts": 2,
+          "color": "#c26d1f"
+        }
+      ]
+    },
+    "devices": [
+      {
+        "id": "pc1",
+        "type": "pc",
+        "label": "PC-Staf",
+        "x": 12,
+        "y": 54,
+        "autoMdix": false,
+        "subnetSlot": "staf",
+        "hostOffset": 10,
+        "gateway": "slot:staf:1",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "sw1",
+        "type": "switch",
+        "label": "SW1",
+        "x": 27,
+        "y": 54,
+        "autoMdix": false,
+        "ports": [
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true
+          },
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "r1",
+        "type": "router",
+        "label": "R1",
+        "x": 42,
+        "y": 30,
+        "autoMdix": false,
+        "ports": [
+          {
+            "name": "Gi0/0",
+            "media": "copper",
+            "adminUp": true,
+            "subnetSlot": "staf",
+            "hostOffset": 1,
+            "locked": true
+          },
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true,
+            "subnetSlot": "wan",
+            "hostOffset": 1,
+            "locked": true
+          }
+        ]
+      },
+      {
+        "id": "r2",
+        "type": "router",
+        "label": "R2",
+        "x": 58,
+        "y": 30,
+        "autoMdix": false,
+        "ports": [
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true,
+            "subnetSlot": "wan",
+            "hostOffset": 2,
+            "locked": true
+          },
+          {
+            "name": "Gi0/0",
+            "media": "copper",
+            "adminUp": true,
+            "subnetSlot": "veld",
+            "hostOffset": 1,
+            "locked": true
+          }
+        ]
+      },
+      {
+        "id": "sw2",
+        "type": "switch",
+        "label": "SW2",
+        "x": 73,
+        "y": 54,
+        "autoMdix": false,
+        "ports": [
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true
+          },
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "pc2",
+        "type": "pc",
+        "label": "PC-Veld",
+        "x": 88,
+        "y": 54,
+        "autoMdix": false,
+        "subnetSlot": "veld",
+        "hostOffset": 10,
+        "gateway": "slot:veld:1",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      }
+    ],
+    "initialState": {
+      "cables": [
+        {
+          "id": "c1",
+          "from": "pc1:Fa0",
+          "to": "sw1:Fa0/1",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c2",
+          "from": "sw1:Gi0/1",
+          "to": "r1:Gi0/0",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c3",
+          "from": "r2:Gi0/0",
+          "to": "sw2:Gi0/1",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c4",
+          "from": "sw2:Fa0/1",
+          "to": "pc2:Fa0",
+          "type": "straight",
+          "locked": true
+        }
+      ],
+      "subnetBlocks": {}
+    },
+    "objectives": [
+      {
+        "type": "link_up",
+        "devices": [
+          "r1",
+          "r2"
+        ],
+        "cableType": "crossover",
+        "label": "Copper Cross-Over koppeling tussen R1 en R2"
+      },
+      {
+        "type": "vlsm_valid",
+        "label": "Geldig VLSM-plan met P2P-link zonder overlap"
+      },
+      {
+        "type": "ping_succeeds",
+        "from": "pc1",
+        "to": "pc2",
+        "label": "PC-Staf bereikt PC-Veld over R1 ↔ R2"
+      }
+    ],
+    "starRules": {
+      "oneStarMaxMistakes": 2,
+      "twoStarsMaxMistakes": 1,
+      "threeStars": {
+        "maxMistakes": 0,
+        "optimalVlsm": true,
+        "noUnusedCables": true
+      }
+    },
+    "hints": [
+      "Twee routers zonder Auto-MDIX verbind je met Copper Cross-Over tussen R1:Gi0/1 en R2:Gi0/1.",
+      "Gebruik /26 voor Staf (.0/26), /27 voor Veldpost (.64/27) en een strak /30-blok (.96/30) voor Link R1↔R2."
+    ],
+    "referenceSolution": {
+      "cables": [
+        {
+          "from": "r1:Gi0/1",
+          "to": "r2:Gi0/1",
+          "type": "crossover"
+        }
+      ],
+      "subnetBlocks": {
+        "staf": {
+          "offset": 0,
+          "prefix": 26
+        },
+        "veld": {
+          "offset": 64,
+          "prefix": 27
+        },
+        "wan": {
+          "offset": 96,
+          "prefix": 30
+        }
+      }
+    },
+    "scenario": "Tussen twee routers heb je maar 2 hostadressen nodig. Een /30-subnet (4 adressen, 2 bruikbare hosts) voorkomt adresverspilling op de WAN-koppeling.",
+    "completionEffect": "Hoofdlocatie en veldpost zijn nu rechtstreeks gekoppeld via een uiterst efficiënte /30-routerlink en wisselen live gegevens uit.",
+    "missionGoal": "Koppel R1 ↔ R2 met Cross-Over en plan beide LAN's plus een zuinige /30-link."
+  },
+  {
+    "id": "w3-l5",
+    "worldId": "world-3",
+    "order": 5,
+    "requiresLevelId": "w3-l4",
+    "title": "VLSM-Storing Herstellen",
+    "ccnaRef": "CCNA 1 · 11.9.3 / 11.10.1",
+    "maxMistakes": 3,
+    "missionGoal": "Herstel de subnet-overlap en het te kleine blok, en activeer R1:Gi0/1.",
+    "scenario": "Een gehaast VLSM-plan veroorzaakt een overlap tussen Staf en Peloton en geeft Beheer te weinig hosts. Corrigeer beide blokken en zet routerpoort Gi0/1 weer aan.",
+    "completionEffect": "De adresoverlap is verdwenen, Beheer heeft genoeg hostadressen en alle drie de subnetten zijn via R1 bereikbaar.",
+    "unlockedControls": [
+      "subnet",
+      "portPower"
+    ],
+    "availableCables": [],
+    "vlsmSpec": {
+      "baseCidr": "172.16.30.0/24",
+      "slots": [
+        {
+          "id": "staf",
+          "label": "Staf",
+          "neededHosts": 50,
+          "color": "#265c99"
+        },
+        {
+          "id": "peloton",
+          "label": "Peloton",
+          "neededHosts": 20,
+          "color": "#0e746d"
+        },
+        {
+          "id": "beheer",
+          "label": "Beheer",
+          "neededHosts": 10,
+          "color": "#c26d1f"
+        }
+      ]
+    },
+    "devices": [
+      {
+        "id": "pc1",
+        "type": "pc",
+        "label": "PC-Staf",
+        "x": 14,
+        "y": 42,
+        "autoMdix": true,
+        "subnetSlot": "staf",
+        "hostOffset": 10,
+        "gateway": "slot:staf:1",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "sw1",
+        "type": "switch",
+        "label": "SW-Staf",
+        "x": 32,
+        "y": 68,
+        "autoMdix": true,
+        "ports": [
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true
+          },
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "r1",
+        "type": "router",
+        "label": "R1",
+        "x": 50,
+        "y": 24,
+        "autoMdix": true,
+        "ports": [
+          {
+            "name": "Gi0/0",
+            "media": "copper",
+            "adminUp": true,
+            "subnetSlot": "staf",
+            "hostOffset": 1,
+            "locked": true
+          },
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": false,
+            "subnetSlot": "peloton",
+            "hostOffset": 1
+          },
+          {
+            "name": "Gi0/2",
+            "media": "copper",
+            "adminUp": true,
+            "subnetSlot": "beheer",
+            "hostOffset": 1,
+            "locked": true
+          }
+        ]
+      },
+      {
+        "id": "sw2",
+        "type": "switch",
+        "label": "SW-Pel",
+        "x": 68,
+        "y": 68,
+        "autoMdix": true,
+        "ports": [
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true
+          },
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "pc2",
+        "type": "pc",
+        "label": "PC-Peloton",
+        "x": 86,
+        "y": 68,
+        "autoMdix": true,
+        "subnetSlot": "peloton",
+        "hostOffset": 10,
+        "gateway": "slot:peloton:1",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "srv1",
+        "type": "server",
+        "label": "SRV-Beheer",
+        "x": 84,
+        "y": 24,
+        "autoMdix": true,
+        "subnetSlot": "beheer",
+        "hostOffset": 5,
+        "gateway": "slot:beheer:1",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      }
+    ],
+    "initialState": {
+      "cables": [
+        {
+          "id": "c1",
+          "from": "pc1:Fa0",
+          "to": "sw1:Fa0/1",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c2",
+          "from": "sw1:Gi0/1",
+          "to": "r1:Gi0/0",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c3",
+          "from": "r1:Gi0/1",
+          "to": "sw2:Gi0/1",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c4",
+          "from": "sw2:Fa0/1",
+          "to": "pc2:Fa0",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c5",
+          "from": "r1:Gi0/2",
+          "to": "srv1:Fa0",
+          "type": "crossover",
+          "locked": true
+        }
+      ],
+      "subnetBlocks": {
+        "staf": {
+          "offset": 0,
+          "prefix": 26
+        },
+        "peloton": {
+          "offset": 32,
+          "prefix": 27
+        },
+        "beheer": {
+          "offset": 64,
+          "prefix": 29
+        }
+      }
+    },
+    "objectives": [
+      {
+        "type": "vlsm_valid",
+        "label": "Alle 3 subnets geldig en zonder overlap in 172.16.30.0/24"
+      },
+      {
+        "type": "ping_succeeds",
+        "from": "pc1",
+        "to": "pc2",
+        "label": "PC-Staf bereikt PC-Peloton"
+      },
+      {
+        "type": "ping_succeeds",
+        "from": "pc1",
+        "to": "srv1",
+        "label": "PC-Staf bereikt SRV-Beheer"
+      }
+    ],
+    "starRules": {
+      "oneStarMaxMistakes": 2,
+      "twoStarsMaxMistakes": 1,
+      "threeStars": {
+        "maxMistakes": 0,
+        "optimalVlsm": true
+      }
+    },
+    "hints": [
+      "Staf (.0/26) loopt tot .63: schuif Peloton (/27, 30h) naar .64 en vergroot Beheer naar /28 (14h) op .96.",
+      "Klik op R1 en schakel poort Gi0/1 in (tabblad Poortstatus)."
+    ],
+    "referenceSolution": {
+      "subnetBlocks": {
+        "staf": {
+          "offset": 0,
+          "prefix": 26
+        },
+        "peloton": {
+          "offset": 64,
+          "prefix": 27
+        },
+        "beheer": {
+          "offset": 96,
+          "prefix": 28
+        }
+      },
+      "portConfigs": {
+        "r1:Gi0/1": {
+          "adminUp": true
+        }
+      }
+    }
+  },
+  {
+    "id": "w3-l6",
+    "worldId": "world-3",
+    "order": 6,
+    "requiresLevelId": "w3-l5",
+    "title": "Meesterproef Vestiging",
+    "ccnaRef": "CCNA 1 · 17.8.1",
+    "maxMistakes": 3,
+    "unlockedControls": [
+      "cable",
+      "portPower",
+      "subnet"
+    ],
+    "availableCables": [
+      "straight",
+      "crossover",
+      "fiber"
+    ],
+    "vlsmSpec": {
+      "baseCidr": "10.10.0.0/24",
+      "slots": [
+        {
+          "id": "staf",
+          "label": "Staf",
+          "neededHosts": 60,
+          "color": "#265c99"
+        },
+        {
+          "id": "peloton",
+          "label": "Peloton",
+          "neededHosts": 25,
+          "color": "#0e746d"
+        },
+        {
+          "id": "servers",
+          "label": "Servers",
+          "neededHosts": 10,
+          "color": "#c26d1f"
+        }
+      ]
+    },
+    "devices": [
+      {
+        "id": "pc1",
+        "type": "pc",
+        "label": "PC-Staf",
+        "x": 13,
+        "y": 44,
+        "autoMdix": false,
+        "subnetSlot": "staf",
+        "hostOffset": 10,
+        "gateway": "slot:staf:1",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "sw1",
+        "type": "switch",
+        "label": "SW-Staf",
+        "x": 31,
+        "y": 70,
+        "autoMdix": false,
+        "ports": [
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true
+          },
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "r1",
+        "type": "router",
+        "label": "R1-Core",
+        "x": 48,
+        "y": 22,
+        "autoMdix": false,
+        "ports": [
+          {
+            "name": "Gi0/0",
+            "media": "copper",
+            "adminUp": true,
+            "subnetSlot": "staf",
+            "hostOffset": 1,
+            "locked": true
+          },
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": false,
+            "subnetSlot": "peloton",
+            "hostOffset": 1
+          },
+          {
+            "name": "SFP0/2",
+            "media": "fiber",
+            "adminUp": false,
+            "subnetSlot": "servers",
+            "hostOffset": 1
+          }
+        ]
+      },
+      {
+        "id": "sw2",
+        "type": "switch",
+        "label": "SW-Pel",
+        "x": 66,
+        "y": 72,
+        "autoMdix": false,
+        "ports": [
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true
+          },
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "pc2",
+        "type": "pc",
+        "label": "PC-Peloton",
+        "x": 86,
+        "y": 72,
+        "autoMdix": false,
+        "subnetSlot": "peloton",
+        "hostOffset": 10,
+        "gateway": "slot:peloton:1",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "srv1",
+        "type": "server",
+        "label": "SRV-Core",
+        "x": 84,
+        "y": 22,
+        "autoMdix": false,
+        "subnetSlot": "servers",
+        "hostOffset": 5,
+        "gateway": "slot:servers:1",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "SFP0",
+            "media": "fiber",
+            "adminUp": true
+          }
+        ]
+      }
+    ],
+    "initialState": {
+      "cables": [
+        {
+          "id": "c1",
+          "from": "pc1:Fa0",
+          "to": "sw1:Fa0/1",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c2",
+          "from": "sw2:Fa0/1",
+          "to": "pc2:Fa0",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c-staf-r1",
+          "from": "sw1:Gi0/1",
+          "to": "r1:Gi0/0",
+          "type": "straight",
+          "locked": true
+        }
+      ],
+      "subnetBlocks": {}
+    },
+    "objectives": [
+      {
+        "type": "vlsm_valid",
+        "label": "Alle 3 subnets geldig en zonder overlap in 10.10.0.0/24"
+      },
+      {
+        "type": "ping_succeeds",
+        "from": "pc1",
+        "to": "pc2",
+        "label": "PC-Staf bereikt PC-Peloton"
+      },
+      {
+        "type": "ping_succeeds",
+        "from": "pc1",
+        "to": "srv1",
+        "label": "PC-Staf bereikt SRV-Core via Fiber"
+      }
+    ],
+    "starRules": {
+      "oneStarMaxMistakes": 2,
+      "twoStarsMaxMistakes": 1,
+      "threeStars": {
+        "maxMistakes": 0,
+        "optimalVlsm": true,
+        "noUnusedCables": true
+      }
+    },
+    "hints": [
+      "Patch SW-Pel:Gi0/1 → R1:Gi0/1 (Straight-Through) en SRV-Core:SFP0 → R1:SFP0/2 (Fiber), en zet beide R1-poorten UP.",
+      "Optimaal VLSM-plan: Staf .0/26 (62h), Peloton .64/27 (30h), Servers .96/28 (14h)."
+    ],
+    "referenceSolution": {
+      "cables": [
+        {
+          "from": "sw2:Gi0/1",
+          "to": "r1:Gi0/1",
+          "type": "straight"
+        },
+        {
+          "from": "r1:SFP0/2",
+          "to": "srv1:SFP0",
+          "type": "fiber"
+        }
+      ],
+      "portConfigs": {
+        "r1:Gi0/1": {
+          "adminUp": true
+        },
+        "r1:SFP0/2": {
+          "adminUp": true
+        }
+      },
+      "subnetBlocks": {
+        "staf": {
+          "offset": 0,
+          "prefix": 26
+        },
+        "peloton": {
+          "offset": 64,
+          "prefix": 27
+        },
+        "servers": {
+          "offset": 96,
+          "prefix": 28
+        }
+      }
+    },
+    "scenario": "De stafvleugel hangt al aan R1-Core, maar Peloton en de centrale serverruimte moeten nog online. Leg beide uplinks, zet de R1-poorten aan en verdeel 10.10.0.0/24 optimaal.",
+    "completionEffect": "De volledige vestiging is bedrijfsklaar met optisch gekoppelde kernserver en een strak, uitbreidbaar IPv4-ontwerp.",
+    "missionGoal": "Patch SW-Pel & Fiber naar SRV-Core, activeer R1-poorten en ontwerp het VLSM-plan."
+  },
+  {
+    "id": "w4-l1",
+    "worldId": "world-4",
+    "order": 1,
+    "requiresLevelId": "w3-l6",
+    "title": "Gescheiden Kamers",
+    "ccnaRef": "CCNA 2 · 3.3.12",
+    "maxMistakes": 3,
+    "unlockedControls": [
+      "vlan"
+    ],
+    "availableCables": [],
+    "vlans": [
+      {
+        "id": 10,
+        "name": "Staf",
+        "color": "#265c99"
+      },
+      {
+        "id": 20,
+        "name": "Peloton",
+        "color": "#c26d1f"
+      }
+    ],
+    "devices": [
+      {
+        "id": "pcS1",
+        "type": "pc",
+        "label": "Staf-1",
+        "x": 16,
+        "y": 20,
+        "autoMdix": true,
+        "ip": "192.168.10.11/24",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "pcP1",
+        "type": "pc",
+        "label": "Peloton-1",
+        "x": 16,
+        "y": 79,
+        "autoMdix": true,
+        "ip": "192.168.10.21/24",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "sw1",
+        "type": "switch",
+        "label": "SW1",
+        "x": 50,
+        "y": 49,
+        "autoMdix": true,
+        "ports": [
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true,
+            "mode": "access",
+            "accessVlan": 10
+          },
+          {
+            "name": "Fa0/2",
+            "media": "copper",
+            "adminUp": true,
+            "mode": "access",
+            "accessVlan": 1
+          },
+          {
+            "name": "Fa0/3",
+            "media": "copper",
+            "adminUp": true,
+            "mode": "access",
+            "accessVlan": 1
+          },
+          {
+            "name": "Fa0/4",
+            "media": "copper",
+            "adminUp": true,
+            "mode": "access",
+            "accessVlan": 1
+          }
+        ]
+      },
+      {
+        "id": "pcS2",
+        "type": "pc",
+        "label": "Staf-2",
+        "x": 84,
+        "y": 20,
+        "autoMdix": true,
+        "ip": "192.168.10.12/24",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "pcP2",
+        "type": "pc",
+        "label": "Peloton-2",
+        "x": 84,
+        "y": 79,
+        "autoMdix": true,
+        "ip": "192.168.10.22/24",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      }
+    ],
+    "initialState": {
+      "cables": [
+        {
+          "id": "c1",
+          "from": "pcS1:Fa0",
+          "to": "sw1:Fa0/1",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c2",
+          "from": "pcS2:Fa0",
+          "to": "sw1:Fa0/2",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c3",
+          "from": "pcP1:Fa0",
+          "to": "sw1:Fa0/3",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c4",
+          "from": "pcP2:Fa0",
+          "to": "sw1:Fa0/4",
+          "type": "straight",
+          "locked": true
+        }
+      ]
+    },
+    "objectives": [
+      {
+        "type": "ping_succeeds",
+        "from": "pcS1",
+        "to": "pcS2",
+        "label": "Staf-1 bereikt Staf-2 (VLAN 10)"
+      },
+      {
+        "type": "ping_succeeds",
+        "from": "pcP1",
+        "to": "pcP2",
+        "label": "Peloton-1 bereikt Peloton-2 (VLAN 20)"
+      },
+      {
+        "type": "ping_blocked",
+        "from": "pcS1",
+        "to": "pcP1",
+        "label": "Staf-1 en Peloton-1 zijn op Laag 2 gescheiden"
+      }
+    ],
+    "starRules": {
+      "oneStarMaxMistakes": 2,
+      "twoStarsMaxMistakes": 1,
+      "threeStars": {
+        "maxMistakes": 0
+      }
+    },
+    "hints": [
+      "Staf-1 (Fa0/1) staat al op VLAN 10. Zet ook Fa0/2 (Staf-2) op VLAN 10.",
+      "Zet Fa0/3 (Peloton-1) en Fa0/4 (Peloton-2) op VLAN 20."
+    ],
+    "referenceSolution": {
+      "portConfigs": {
+        "sw1:Fa0/1": {
+          "mode": "access",
+          "accessVlan": 10
+        },
+        "sw1:Fa0/2": {
+          "mode": "access",
+          "accessVlan": 10
+        },
+        "sw1:Fa0/3": {
+          "mode": "access",
+          "accessVlan": 20
+        },
+        "sw1:Fa0/4": {
+          "mode": "access",
+          "accessVlan": 20
+        }
+      }
+    },
+    "scenario": "Staf en Peloton delen fysiek switch SW1, maar hun broadcastverkeer moet gescheiden blijven. Fa0/1 staat al op VLAN 10 als voorbeeld — deel de overige drie poorten in.",
+    "completionEffect": "Staf en Peloton werken nu strikt gescheiden op dezelfde switch zonder dat hun lokale broadcastverkeer elkaar nog kan bereiken.",
+    "workedExample": true,
+    "missionGoal": "Volg het voorbeeld op Fa0/1 (VLAN 10) en scheid Staf (10) van Peloton (20)."
+  },
+  {
+    "id": "w4-l2",
+    "worldId": "world-4",
+    "order": 2,
+    "requiresLevelId": "w4-l1",
+    "title": "Over de Brug (Trunk)",
+    "ccnaRef": "CCNA 2 · 3.4.5",
+    "maxMistakes": 3,
+    "unlockedControls": [
+      "vlan",
+      "trunk"
+    ],
+    "availableCables": [],
+    "vlans": [
+      {
+        "id": 10,
+        "name": "Staf",
+        "color": "#265c99"
+      },
+      {
+        "id": 20,
+        "name": "Peloton",
+        "color": "#c26d1f"
+      }
+    ],
+    "devices": [
+      {
+        "id": "pcS1",
+        "type": "pc",
+        "label": "Staf-1",
+        "x": 14,
+        "y": 20,
+        "autoMdix": true,
+        "ip": "192.168.10.11/24",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "pcP1",
+        "type": "pc",
+        "label": "Peloton-1",
+        "x": 14,
+        "y": 79,
+        "autoMdix": true,
+        "ip": "192.168.10.21/24",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "sw1",
+        "type": "switch",
+        "label": "SW1",
+        "x": 38,
+        "y": 49,
+        "autoMdix": true,
+        "ports": [
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true,
+            "mode": "access",
+            "accessVlan": 10
+          },
+          {
+            "name": "Fa0/2",
+            "media": "copper",
+            "adminUp": true,
+            "mode": "access",
+            "accessVlan": 20
+          },
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true,
+            "mode": "access",
+            "accessVlan": 1,
+            "nativeVlan": 1,
+            "allowedVlans": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sw2",
+        "type": "switch",
+        "label": "SW2",
+        "x": 62,
+        "y": 49,
+        "autoMdix": true,
+        "ports": [
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true,
+            "mode": "access",
+            "accessVlan": 1,
+            "nativeVlan": 1,
+            "allowedVlans": [
+              1
+            ]
+          },
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true,
+            "mode": "access",
+            "accessVlan": 10
+          },
+          {
+            "name": "Fa0/2",
+            "media": "copper",
+            "adminUp": true,
+            "mode": "access",
+            "accessVlan": 20
+          }
+        ]
+      },
+      {
+        "id": "pcS2",
+        "type": "pc",
+        "label": "Staf-2",
+        "x": 86,
+        "y": 20,
+        "autoMdix": true,
+        "ip": "192.168.10.12/24",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "pcP2",
+        "type": "pc",
+        "label": "Peloton-2",
+        "x": 86,
+        "y": 79,
+        "autoMdix": true,
+        "ip": "192.168.10.22/24",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      }
+    ],
+    "initialState": {
+      "cables": [
+        {
+          "id": "c1",
+          "from": "pcS1:Fa0",
+          "to": "sw1:Fa0/1",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c2",
+          "from": "pcP1:Fa0",
+          "to": "sw1:Fa0/2",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c3",
+          "from": "sw1:Gi0/1",
+          "to": "sw2:Gi0/1",
+          "type": "crossover",
+          "locked": true
+        },
+        {
+          "id": "c4",
+          "from": "sw2:Fa0/1",
+          "to": "pcS2:Fa0",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c5",
+          "from": "sw2:Fa0/2",
+          "to": "pcP2:Fa0",
+          "type": "straight",
+          "locked": true
+        }
+      ]
+    },
+    "objectives": [
+      {
+        "type": "ping_succeeds",
+        "from": "pcS1",
+        "to": "pcS2",
+        "label": "Staf-1 bereikt Staf-2 via trunk"
+      },
+      {
+        "type": "ping_succeeds",
+        "from": "pcP1",
+        "to": "pcP2",
+        "label": "Peloton-1 bereikt Peloton-2 via trunk"
+      },
+      {
+        "type": "ping_blocked",
+        "from": "pcS1",
+        "to": "pcP2",
+        "label": "Staf en Peloton blijven gescheiden"
+      }
+    ],
+    "starRules": {
+      "oneStarMaxMistakes": 2,
+      "twoStarsMaxMistakes": 1,
+      "threeStars": {
+        "maxMistakes": 0
+      }
+    },
+    "hints": [
+      "Klik op SW1 of SW2 en kies het Trunk-slot op poort Gi0/1.",
+      "Zet zowel SW1:Gi0/1 als SW2:Gi0/1 op modus Trunk en sta VLAN 10 en VLAN 20 toe."
+    ],
+    "referenceSolution": {
+      "portConfigs": {
+        "sw1:Gi0/1": {
+          "mode": "trunk",
+          "nativeVlan": 1,
+          "allowedVlans": [
+            1,
+            10,
+            20
+          ]
+        },
+        "sw2:Gi0/1": {
+          "mode": "trunk",
+          "nativeVlan": 1,
+          "allowedVlans": [
+            1,
+            10,
+            20
+          ]
+        }
+      }
+    },
+    "scenario": "Staf (VLAN 10) en Peloton (VLAN 20) zitten over twee verdiepingen met één uplink tussen SW1 en SW2. Een 802.1Q Trunk tagt frames zodat beide VLAN's gescheiden over één kabel reizen.",
+    "completionEffect": "Collega's binnen hetzelfde VLAN werken nu naadloos samen over beide verdiepingen via één getagde trunk terwijl de afdelingen gescheiden blijven.",
+    "missionGoal": "Zet Gi0/1 aan beide kanten op IEEE 802.1Q Trunk voor VLAN 10 en 20."
+  },
+  {
+    "id": "w4-l3",
+    "worldId": "world-4",
+    "order": 3,
+    "requiresLevelId": "w4-l2",
+    "title": "Native VLAN in het Slot",
+    "ccnaRef": "CCNA 2 · 3.4.5 / 3.4.6",
+    "maxMistakes": 3,
+    "unlockedControls": [
+      "trunk"
+    ],
+    "availableCables": [],
+    "vlans": [
+      {
+        "id": 10,
+        "name": "Staf",
+        "color": "#265c99"
+      },
+      {
+        "id": 20,
+        "name": "Peloton",
+        "color": "#c26d1f"
+      },
+      {
+        "id": 99,
+        "name": "Native",
+        "color": "#475569"
+      }
+    ],
+    "devices": [
+      {
+        "id": "pcS1",
+        "type": "pc",
+        "label": "Staf-1",
+        "x": 14,
+        "y": 20,
+        "autoMdix": true,
+        "ip": "10.10.10.11/24",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "pcP1",
+        "type": "pc",
+        "label": "Peloton-1",
+        "x": 14,
+        "y": 79,
+        "autoMdix": true,
+        "ip": "10.10.20.11/24",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "sw1",
+        "type": "switch",
+        "label": "SW1",
+        "x": 38,
+        "y": 49,
+        "autoMdix": true,
+        "ports": [
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true,
+            "mode": "access",
+            "accessVlan": 10,
+            "locked": true
+          },
+          {
+            "name": "Fa0/2",
+            "media": "copper",
+            "adminUp": true,
+            "mode": "access",
+            "accessVlan": 20,
+            "locked": true
+          },
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true,
+            "mode": "trunk",
+            "nativeVlan": 1,
+            "allowedVlans": [
+              1,
+              10,
+              20,
+              99
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sw2",
+        "type": "switch",
+        "label": "SW2",
+        "x": 62,
+        "y": 49,
+        "autoMdix": true,
+        "ports": [
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true,
+            "mode": "trunk",
+            "nativeVlan": 99,
+            "allowedVlans": [
+              10,
+              20,
+              99
+            ]
+          },
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true,
+            "mode": "access",
+            "accessVlan": 10,
+            "locked": true
+          },
+          {
+            "name": "Fa0/2",
+            "media": "copper",
+            "adminUp": true,
+            "mode": "access",
+            "accessVlan": 20,
+            "locked": true
+          }
+        ]
+      },
+      {
+        "id": "pcS2",
+        "type": "pc",
+        "label": "Staf-2",
+        "x": 86,
+        "y": 20,
+        "autoMdix": true,
+        "ip": "10.10.10.12/24",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "pcP2",
+        "type": "pc",
+        "label": "Peloton-2",
+        "x": 86,
+        "y": 79,
+        "autoMdix": true,
+        "ip": "10.10.20.12/24",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      }
+    ],
+    "initialState": {
+      "cables": [
+        {
+          "id": "c1",
+          "from": "pcS1:Fa0",
+          "to": "sw1:Fa0/1",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c2",
+          "from": "pcP1:Fa0",
+          "to": "sw1:Fa0/2",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c3",
+          "from": "sw1:Gi0/1",
+          "to": "sw2:Gi0/1",
+          "type": "crossover",
+          "locked": true
+        },
+        {
+          "id": "c4",
+          "from": "sw2:Fa0/1",
+          "to": "pcS2:Fa0",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c5",
+          "from": "sw2:Fa0/2",
+          "to": "pcP2:Fa0",
+          "type": "straight",
+          "locked": true
+        }
+      ]
+    },
+    "objectives": [
+      {
+        "type": "native_vlan_match",
+        "devices": [
+          "sw1",
+          "sw2"
+        ],
+        "vlan": 99,
+        "label": "Beide trunk-zijden op Native VLAN 99"
+      },
+      {
+        "type": "ping_succeeds",
+        "from": "pcS1",
+        "to": "pcS2",
+        "label": "Staf-1 bereikt Staf-2"
+      },
+      {
+        "type": "ping_succeeds",
+        "from": "pcP1",
+        "to": "pcP2",
+        "label": "Peloton-1 bereikt Peloton-2"
+      }
+    ],
+    "starRules": {
+      "oneStarMaxMistakes": 2,
+      "twoStarsMaxMistakes": 1,
+      "threeStars": {
+        "maxMistakes": 0,
+        "strictAllowedVlans": true,
+        "expectedTrunkVlans": [
+          10,
+          20,
+          99
+        ]
+      }
+    },
+    "hints": [
+      "SW1:Gi0/1 staat nog op Native VLAN 1 terwijl SW2:Gi0/1 op VLAN 99 staat.",
+      "Zet SW1:Gi0/1 op Native VLAN 99 en verwijder het overbodige VLAN 1 uit Allowed VLANs voor 3 sterren."
+    ],
+    "referenceSolution": {
+      "portConfigs": {
+        "sw1:Gi0/1": {
+          "mode": "trunk",
+          "nativeVlan": 99,
+          "allowedVlans": [
+            10,
+            20,
+            99
+          ]
+        },
+        "sw2:Gi0/1": {
+          "mode": "trunk",
+          "nativeVlan": 99,
+          "allowedVlans": [
+            10,
+            20,
+            99
+          ]
+        }
+      }
+    },
+    "scenario": "SW2 gebruikt al de veilige Native VLAN 99, maar SW1 staat nog op default VLAN 1. Lijn beide trunk-zijden uit op Native VLAN 99 om de mismatch op te heffen.",
+    "completionEffect": "De Native VLAN-mismatch is verholpen en het verkeer van Staf en Peloton stroomt weer veilig en ongehinderd over de trunk.",
+    "missionGoal": "Zet SW1:Gi0/1 op Native VLAN 99 en verwijder VLAN 1 voor 3 sterren."
+  },
+  {
+    "id": "w4-l4",
+    "worldId": "world-4",
+    "order": 4,
+    "requiresLevelId": "w4-l3",
+    "title": "Strakke Trunk-filter",
+    "ccnaRef": "CCNA 2 · 3.4.6",
+    "maxMistakes": 3,
+    "unlockedControls": [
+      "trunk"
+    ],
+    "availableCables": [],
+    "vlans": [
+      {
+        "id": 10,
+        "name": "Staf",
+        "color": "#265c99"
+      },
+      {
+        "id": 20,
+        "name": "Peloton",
+        "color": "#c26d1f"
+      },
+      {
+        "id": 30,
+        "name": "Gast",
+        "color": "#9333ea"
+      },
+      {
+        "id": 99,
+        "name": "Native",
+        "color": "#475569"
+      }
+    ],
+    "devices": [
+      {
+        "id": "pcS1",
+        "type": "pc",
+        "label": "Staf-1",
+        "x": 14,
+        "y": 20,
+        "autoMdix": true,
+        "ip": "10.10.10.11/24",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "pcP1",
+        "type": "pc",
+        "label": "Peloton-1",
+        "x": 14,
+        "y": 79,
+        "autoMdix": true,
+        "ip": "10.10.20.11/24",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "sw1",
+        "type": "switch",
+        "label": "SW1",
+        "x": 38,
+        "y": 49,
+        "autoMdix": true,
+        "ports": [
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true,
+            "mode": "access",
+            "accessVlan": 10,
+            "locked": true
+          },
+          {
+            "name": "Fa0/2",
+            "media": "copper",
+            "adminUp": true,
+            "mode": "access",
+            "accessVlan": 20,
+            "locked": true
+          },
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true,
+            "mode": "trunk",
+            "nativeVlan": 99,
+            "allowedVlans": [
+              1,
+              10,
+              20,
+              30,
+              99
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sw2",
+        "type": "switch",
+        "label": "SW2",
+        "x": 62,
+        "y": 49,
+        "autoMdix": true,
+        "ports": [
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true,
+            "mode": "trunk",
+            "nativeVlan": 99,
+            "allowedVlans": [
+              1,
+              10,
+              30,
+              99
+            ]
+          },
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true,
+            "mode": "access",
+            "accessVlan": 10,
+            "locked": true
+          },
+          {
+            "name": "Fa0/2",
+            "media": "copper",
+            "adminUp": true,
+            "mode": "access",
+            "accessVlan": 20,
+            "locked": true
+          }
+        ]
+      },
+      {
+        "id": "pcS2",
+        "type": "pc",
+        "label": "Staf-2",
+        "x": 86,
+        "y": 20,
+        "autoMdix": true,
+        "ip": "10.10.10.12/24",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "pcP2",
+        "type": "pc",
+        "label": "Peloton-2",
+        "x": 86,
+        "y": 79,
+        "autoMdix": true,
+        "ip": "10.10.20.12/24",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      }
+    ],
+    "initialState": {
+      "cables": [
+        {
+          "id": "c1",
+          "from": "pcS1:Fa0",
+          "to": "sw1:Fa0/1",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c2",
+          "from": "pcP1:Fa0",
+          "to": "sw1:Fa0/2",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c3",
+          "from": "sw1:Gi0/1",
+          "to": "sw2:Gi0/1",
+          "type": "crossover",
+          "locked": true
+        },
+        {
+          "id": "c4",
+          "from": "sw2:Fa0/1",
+          "to": "pcS2:Fa0",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c5",
+          "from": "sw2:Fa0/2",
+          "to": "pcP2:Fa0",
+          "type": "straight",
+          "locked": true
+        }
+      ]
+    },
+    "objectives": [
+      {
+        "type": "trunk_allowed_exact",
+        "devices": [
+          "sw1",
+          "sw2"
+        ],
+        "vlans": [
+          10,
+          20,
+          99
+        ],
+        "label": "Allowed VLANs aan beide zijden exact: 10, 20, 99"
+      },
+      {
+        "type": "ping_succeeds",
+        "from": "pcS1",
+        "to": "pcS2",
+        "label": "Staf-1 bereikt Staf-2"
+      },
+      {
+        "type": "ping_succeeds",
+        "from": "pcP1",
+        "to": "pcP2",
+        "label": "Peloton-1 bereikt Peloton-2"
+      }
+    ],
+    "starRules": {
+      "oneStarMaxMistakes": 2,
+      "twoStarsMaxMistakes": 1,
+      "threeStars": {
+        "maxMistakes": 0,
+        "strictAllowedVlans": true,
+        "expectedTrunkVlans": [
+          10,
+          20,
+          99
+        ]
+      }
+    },
+    "hints": [
+      "Op SW2:Gi0/1 mist VLAN 20 nog, terwijl VLAN 1 en 30 aan beide kanten nog open staan.",
+      "Vink op zowel SW1:Gi0/1 als SW2:Gi0/1 uitsluitend VLAN 10, 20 en 99 aan."
+    ],
+    "referenceSolution": {
+      "portConfigs": {
+        "sw1:Gi0/1": {
+          "mode": "trunk",
+          "nativeVlan": 99,
+          "allowedVlans": [
+            10,
+            20,
+            99
+          ]
+        },
+        "sw2:Gi0/1": {
+          "mode": "trunk",
+          "nativeVlan": 99,
+          "allowedVlans": [
+            10,
+            20,
+            99
+          ]
+        }
+      }
+    },
+    "scenario": "Onnodige VLAN's (default VLAN 1 en Gast VLAN 30) belasten nu de trunk tussen SW1 en SW2. Sta op beide trunk-poorten uitsluitend VLAN 10, 20 en 99 toe.",
+    "completionEffect": "De switch-uplink laat nu uitsluitend Staf, Peloton en Native VLAN 99 door, wat de backbone merkbaar schoner en veiliger maakt.",
+    "missionGoal": "Filter Allowed VLANs aan beide trunk-zijden exact op 10, 20 en 99."
+  },
+  {
+    "id": "w4-l5",
+    "worldId": "world-4",
+    "order": 5,
+    "requiresLevelId": "w4-l4",
+    "title": "VLAN & Trunk Storing",
+    "ccnaRef": "CCNA 2 · 3.3.12 / 3.4.6",
+    "maxMistakes": 3,
+    "missionGoal": "Leg Cross-Over SW1↔SW2, zet SW2:Gi0/1 op Trunk (Nat 99) en fix Peloton-2.",
+    "scenario": "Na een verhuizing op verdieping 2 ontbreekt de switch-uplink, staat SW2:Gi0/1 nog op Access en zit Peloton-2 in VLAN 10. Herstel bekabeling, VLAN en trunk samen.",
+    "completionEffect": "De verhuisde verdieping is via een strakke 802.1Q-trunk hersteld en Peloton-2 zit weer in zijn eigen VLAN.",
+    "unlockedControls": [
+      "cable",
+      "vlan",
+      "trunk"
+    ],
+    "availableCables": [
+      "straight",
+      "crossover"
+    ],
+    "vlans": [
+      {
+        "id": 10,
+        "name": "Staf",
+        "color": "#265c99"
+      },
+      {
+        "id": 20,
+        "name": "Peloton",
+        "color": "#c26d1f"
+      },
+      {
+        "id": 99,
+        "name": "Native",
+        "color": "#475569"
+      }
+    ],
+    "devices": [
+      {
+        "id": "pcS1",
+        "type": "pc",
+        "label": "Staf-1",
+        "x": 14,
+        "y": 20,
+        "autoMdix": false,
+        "ip": "10.20.10.11/24",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "pcP1",
+        "type": "pc",
+        "label": "Peloton-1",
+        "x": 14,
+        "y": 79,
+        "autoMdix": false,
+        "ip": "10.20.20.11/24",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "sw1",
+        "type": "switch",
+        "label": "SW1",
+        "x": 38,
+        "y": 49,
+        "autoMdix": false,
+        "ports": [
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true,
+            "mode": "access",
+            "accessVlan": 10,
+            "locked": true
+          },
+          {
+            "name": "Fa0/2",
+            "media": "copper",
+            "adminUp": true,
+            "mode": "access",
+            "accessVlan": 20,
+            "locked": true
+          },
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true,
+            "mode": "trunk",
+            "nativeVlan": 99,
+            "allowedVlans": [
+              10,
+              20,
+              99
+            ],
+            "locked": true
+          }
+        ]
+      },
+      {
+        "id": "sw2",
+        "type": "switch",
+        "label": "SW2",
+        "x": 62,
+        "y": 49,
+        "autoMdix": false,
+        "ports": [
+          {
+            "name": "Gi0/1",
+            "media": "copper",
+            "adminUp": true,
+            "mode": "access",
+            "accessVlan": 1,
+            "nativeVlan": 1,
+            "allowedVlans": [
+              1
+            ]
+          },
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true,
+            "mode": "access",
+            "accessVlan": 10
+          },
+          {
+            "name": "Fa0/2",
+            "media": "copper",
+            "adminUp": true,
+            "mode": "access",
+            "accessVlan": 10
+          }
+        ]
+      },
+      {
+        "id": "pcS2",
+        "type": "pc",
+        "label": "Staf-2",
+        "x": 86,
+        "y": 20,
+        "autoMdix": false,
+        "ip": "10.20.10.12/24",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "pcP2",
+        "type": "pc",
+        "label": "Peloton-2",
+        "x": 86,
+        "y": 79,
+        "autoMdix": false,
+        "ip": "10.20.20.12/24",
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      }
+    ],
+    "initialState": {
+      "cables": [
+        {
+          "id": "c1",
+          "from": "pcS1:Fa0",
+          "to": "sw1:Fa0/1",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c2",
+          "from": "pcP1:Fa0",
+          "to": "sw1:Fa0/2",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c4",
+          "from": "sw2:Fa0/1",
+          "to": "pcS2:Fa0",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c5",
+          "from": "sw2:Fa0/2",
+          "to": "pcP2:Fa0",
+          "type": "straight",
+          "locked": true
+        }
+      ]
+    },
+    "objectives": [
+      {
+        "type": "link_up",
+        "devices": [
+          "sw1",
+          "sw2"
+        ],
+        "cableType": "crossover",
+        "label": "Copper Cross-Over uplink SW1 ↔ SW2 actief"
+      },
+      {
+        "type": "native_vlan_match",
+        "devices": [
+          "sw1",
+          "sw2"
+        ],
+        "vlan": 99,
+        "label": "Trunk draait op Native VLAN 99"
+      },
+      {
+        "type": "ping_succeeds",
+        "from": "pcS1",
+        "to": "pcS2",
+        "label": "Staf-1 bereikt Staf-2 (VLAN 10)"
+      },
+      {
+        "type": "ping_succeeds",
+        "from": "pcP1",
+        "to": "pcP2",
+        "label": "Peloton-1 bereikt Peloton-2 (VLAN 20)"
+      }
+    ],
+    "starRules": {
+      "oneStarMaxMistakes": 2,
+      "twoStarsMaxMistakes": 1,
+      "threeStars": {
+        "maxMistakes": 0,
+        "noUnusedCables": true,
+        "strictAllowedVlans": true,
+        "expectedTrunkVlans": [
+          10,
+          20,
+          99
+        ]
+      }
+    },
+    "hints": [
+      "Verbind SW1:Gi0/1 met SW2:Gi0/1 via Copper Cross-Over (twee switches zonder Auto-MDIX).",
+      "Zet SW2:Gi0/1 op Trunk met Native VLAN 99 en Allowed 10, 20, 99, en verplaats SW2:Fa0/2 naar VLAN 20."
+    ],
+    "referenceSolution": {
+      "cables": [
+        {
+          "from": "sw1:Gi0/1",
+          "to": "sw2:Gi0/1",
+          "type": "crossover"
+        }
+      ],
+      "portConfigs": {
+        "sw2:Gi0/1": {
+          "mode": "trunk",
+          "nativeVlan": 99,
+          "allowedVlans": [
+            10,
+            20,
+            99
+          ]
+        },
+        "sw2:Fa0/2": {
+          "mode": "access",
+          "accessVlan": 20
+        }
+      }
+    }
+  },
+  {
+    "id": "w4-l6",
+    "worldId": "world-4",
+    "order": 6,
+    "requiresLevelId": "w4-l5",
+    "title": "Meesterproef Logical LAN-PLAN",
+    "ccnaRef": "CCNA 1 & 2 · 3.3.12 / 3.4.6 / 11.9.3",
+    "maxMistakes": 3,
+    "unlockedControls": [
+      "cable",
+      "subnet",
+      "vlan",
+      "trunk"
+    ],
+    "availableCables": [
+      "straight",
+      "crossover",
+      "fiber"
+    ],
+    "vlsmSpec": {
+      "baseCidr": "192.168.50.0/24",
+      "slots": [
+        {
+          "id": "staf",
+          "label": "VLAN 10 Staf",
+          "neededHosts": 50,
+          "color": "#265c99"
+        },
+        {
+          "id": "peloton",
+          "label": "VLAN 20 Peloton",
+          "neededHosts": 20,
+          "color": "#c26d1f"
+        }
+      ]
+    },
+    "vlans": [
+      {
+        "id": 10,
+        "name": "Staf",
+        "color": "#265c99"
+      },
+      {
+        "id": 20,
+        "name": "Peloton",
+        "color": "#c26d1f"
+      },
+      {
+        "id": 99,
+        "name": "Native",
+        "color": "#475569"
+      }
+    ],
+    "devices": [
+      {
+        "id": "pcS1",
+        "type": "pc",
+        "label": "Staf-1",
+        "x": 14,
+        "y": 20,
+        "autoMdix": false,
+        "subnetSlot": "staf",
+        "hostOffset": 10,
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "pcP1",
+        "type": "pc",
+        "label": "Peloton-1",
+        "x": 14,
+        "y": 79,
+        "autoMdix": false,
+        "subnetSlot": "peloton",
+        "hostOffset": 10,
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "sw1",
+        "type": "switch",
+        "label": "SW1",
+        "x": 38,
+        "y": 49,
+        "autoMdix": false,
+        "ports": [
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true,
+            "mode": "access",
+            "accessVlan": 10,
+            "locked": true
+          },
+          {
+            "name": "Fa0/2",
+            "media": "copper",
+            "adminUp": true,
+            "mode": "access",
+            "accessVlan": 20,
+            "locked": true
+          },
+          {
+            "name": "SFP0/1",
+            "media": "fiber",
+            "adminUp": true,
+            "mode": "access",
+            "accessVlan": 1,
+            "nativeVlan": 1,
+            "allowedVlans": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sw2",
+        "type": "switch",
+        "label": "SW2",
+        "x": 62,
+        "y": 49,
+        "autoMdix": false,
+        "ports": [
+          {
+            "name": "SFP0/1",
+            "media": "fiber",
+            "adminUp": true,
+            "mode": "access",
+            "accessVlan": 1,
+            "nativeVlan": 1,
+            "allowedVlans": [
+              1
+            ]
+          },
+          {
+            "name": "Fa0/1",
+            "media": "copper",
+            "adminUp": true,
+            "mode": "access",
+            "accessVlan": 1
+          },
+          {
+            "name": "Fa0/2",
+            "media": "copper",
+            "adminUp": true,
+            "mode": "access",
+            "accessVlan": 1
+          }
+        ]
+      },
+      {
+        "id": "pcS2",
+        "type": "pc",
+        "label": "Staf-2",
+        "x": 86,
+        "y": 20,
+        "autoMdix": false,
+        "subnetSlot": "staf",
+        "hostOffset": 20,
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      },
+      {
+        "id": "pcP2",
+        "type": "pc",
+        "label": "Peloton-2",
+        "x": 86,
+        "y": 79,
+        "autoMdix": false,
+        "subnetSlot": "peloton",
+        "hostOffset": 20,
+        "ipLocked": true,
+        "gatewayLocked": true,
+        "ports": [
+          {
+            "name": "Fa0",
+            "media": "copper",
+            "adminUp": true
+          }
+        ]
+      }
+    ],
+    "initialState": {
+      "cables": [
+        {
+          "id": "c1",
+          "from": "pcS1:Fa0",
+          "to": "sw1:Fa0/1",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c2",
+          "from": "pcP1:Fa0",
+          "to": "sw1:Fa0/2",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c4",
+          "from": "sw2:Fa0/1",
+          "to": "pcS2:Fa0",
+          "type": "straight",
+          "locked": true
+        },
+        {
+          "id": "c5",
+          "from": "sw2:Fa0/2",
+          "to": "pcP2:Fa0",
+          "type": "straight",
+          "locked": true
+        }
+      ],
+      "subnetBlocks": {}
+    },
+    "objectives": [
+      {
+        "type": "link_up",
+        "devices": [
+          "sw1",
+          "sw2"
+        ],
+        "cableType": "fiber",
+        "label": "Fiber uplink SW1 ↔ SW2 actief"
+      },
+      {
+        "type": "vlsm_valid",
+        "label": "VLSM-plan voor Staf en Peloton zonder overlap"
+      },
+      {
+        "type": "native_vlan_match",
+        "devices": [
+          "sw1",
+          "sw2"
+        ],
+        "vlan": 99,
+        "label": "Trunk draait op Native VLAN 99"
+      },
+      {
+        "type": "ping_succeeds",
+        "from": "pcS1",
+        "to": "pcS2",
+        "label": "Staf-1 bereikt Staf-2 (VLAN 10)"
+      },
+      {
+        "type": "ping_succeeds",
+        "from": "pcP1",
+        "to": "pcP2",
+        "label": "Peloton-1 bereikt Peloton-2 (VLAN 20)"
+      }
+    ],
+    "starRules": {
+      "oneStarMaxMistakes": 2,
+      "twoStarsMaxMistakes": 1,
+      "threeStars": {
+        "maxMistakes": 0,
+        "optimalVlsm": true,
+        "noUnusedCables": true,
+        "strictAllowedVlans": true,
+        "expectedTrunkVlans": [
+          10,
+          20,
+          99
+        ]
+      }
+    },
+    "hints": [
+      "Leg Fiber tussen SW1:SFP0/1 en SW2:SFP0/1, en zet beide SFP-poorten op Trunk (Native 99, Allowed 10, 20, 99).",
+      "Zet SW2:Fa0/1 op VLAN 10 en SW2:Fa0/2 op VLAN 20, en plan VLSM: Staf .0/26 (62h) en Peloton .64/27 (30h)."
+    ],
+    "referenceSolution": {
+      "cables": [
+        {
+          "from": "sw1:SFP0/1",
+          "to": "sw2:SFP0/1",
+          "type": "fiber"
+        }
+      ],
+      "subnetBlocks": {
+        "staf": {
+          "offset": 0,
+          "prefix": 26
+        },
+        "peloton": {
+          "offset": 64,
+          "prefix": 27
+        }
+      },
+      "portConfigs": {
+        "sw2:Fa0/1": {
+          "mode": "access",
+          "accessVlan": 10
+        },
+        "sw2:Fa0/2": {
+          "mode": "access",
+          "accessVlan": 20
+        },
+        "sw1:SFP0/1": {
+          "mode": "trunk",
+          "nativeVlan": 99,
+          "allowedVlans": [
+            10,
+            20,
+            99
+          ]
+        },
+        "sw2:SFP0/1": {
+          "mode": "trunk",
+          "nativeVlan": 99,
+          "allowedVlans": [
+            10,
+            20,
+            99
+          ]
+        }
+      }
+    },
+    "scenario": "Gebouw A (SW1) is al ingedeeld op VLAN 10 en 20. Koppel nu gebouw B (SW2) met Fiber, stel de access-poorten op SW2 en de 802.1Q-trunk (Native 99) in en ontwerp het VLSM-plan.",
+    "completionEffect": "De dubbele veldpost draait volledig operationeel over een snelle, strak gefilterde Fiber-trunk met een optimaal VLSM- en VLAN-ontwerp.",
+    "missionGoal": "Leg Fiber SW1↔SW2, richt SW2-VLAN's + 802.1Q Trunk (Nat 99) in en plan VLSM."
+  }
+]

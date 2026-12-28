@@ -1,0 +1,50 @@
+[
+  {
+    "id": "world-1",
+    "order": 1,
+    "title": "Fysieke Laag & Basis-LAN",
+    "unitName": "Werkposten",
+    "subtitle": "Packet Tracer bekabeling, Catalyst-poorten & SVI",
+    "ccnaScope": "CCNA 1 · Modules 1, 2, 4",
+    "accent": "#d4ae56",
+    "accentSoft": "rgba(212, 174, 86, 0.14)",
+    "endlessTitle": "Eindeloze Patchdienst",
+    "description": "Patch de juiste netwerkkabels (Copper Straight-Through, Copper Cross-Over, Fiber en Console), schakel switchpoorten in en configureer het beheer-IP."
+  },
+  {
+    "id": "world-2",
+    "order": 2,
+    "title": "Router, Gateway & Diagnose",
+    "unitName": "Commandopost",
+    "subtitle": "Addressing Table, LAN-clouds & Verbindingstest",
+    "ccnaScope": "CCNA 1 · Modules 8, 9, 10, 13",
+    "accent": "#5ea3d1",
+    "accentSoft": "rgba(94, 163, 209, 0.14)",
+    "endlessTitle": "Eindeloze Storingdienst",
+    "description": "Koppel gescheiden LAN's via een router, werk met de Addressing Table en volg het datapakket per OSI-laag."
+  },
+  {
+    "id": "world-3",
+    "order": 3,
+    "title": "IPv4 Subnetting & VLSM",
+    "unitName": "Veldnetwerk",
+    "subtitle": "Bit-grens (N/S/H), VLSM-verdeling & /30-links",
+    "ccnaScope": "CCNA 1 · Modules 11, 17",
+    "accent": "#72b095",
+    "accentSoft": "rgba(114, 176, 149, 0.14)",
+    "endlessTitle": "Eindeloze VLSM-planner",
+    "description": "Verdeel IPv4-adresruimte met het bit-grensschema en de VLSM-tabel — van /25 tot strakke /30 point-to-point routerlinks."
+  },
+  {
+    "id": "world-4",
+    "order": 4,
+    "title": "VLAN's & 802.1Q Trunks",
+    "unitName": "Staf-backbone",
+    "subtitle": "VLAN-domeinen, 802.1Q Frame Tagging & Native VLAN",
+    "ccnaScope": "CCNA 2 · Module 3",
+    "accent": "#6fb374",
+    "accentSoft": "rgba(111, 179, 116, 0.14)",
+    "endlessTitle": "Eindeloze Switch-planner",
+    "description": "Scheid broadcastdomeinen met kleurgecodeerde VLAN's en lijn het 802.1Q-frame (Tagged VLANs vs. Untagged Native VLAN) foutloos uit."
+  }
+]

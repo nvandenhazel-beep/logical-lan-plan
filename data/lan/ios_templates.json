@@ -1,0 +1,46 @@
+{
+  "concepts": [
+    {
+      "id": "no-shutdown",
+      "title": "Poort inschakelen (no shutdown)",
+      "ccnaRef": "CCNA 1 · Module 2 & 10",
+      "ios": "interface GigabitEthernet0/0\n no shutdown",
+      "explanation": "Router-interfaces (en uitgeschakelde switchpoorten) staan administratief uit totdat je ze expliciet activeert."
+    },
+    {
+      "id": "svi-vlan1",
+      "title": "Switch Beheer-IP (SVI)",
+      "ccnaRef": "CCNA 1 · Module 2.7",
+      "ios": "interface Vlan1\n ip address 192.168.10.2 255.255.255.0\n no shutdown",
+      "explanation": "Een Layer-2 switch krijgt via interface Vlan1 een beheer-IP zodat hij op afstand te pingen en te beheren is."
+    },
+    {
+      "id": "default-gateway",
+      "title": "Default Gateway",
+      "ccnaRef": "CCNA 1 · Module 10.3",
+      "ios": "ip default-gateway 192.168.1.1",
+      "explanation": "Verkeer naar een ander subnet wordt altijd naar de router-interface binnen het eigen subnet gestuurd."
+    },
+    {
+      "id": "vlsm",
+      "title": "VLSM Subnetting",
+      "ccnaRef": "CCNA 1 · Module 11.9",
+      "ios": "interface GigabitEthernet0/0\n ip address 192.168.30.1 255.255.255.192",
+      "explanation": "Verdeel adresruimte van groot naar klein met het kleinst passende masker (/26, /27, /28, /30) zonder overlap."
+    },
+    {
+      "id": "access-vlan",
+      "title": "VLAN Access-poort",
+      "ccnaRef": "CCNA 2 · Module 3.3",
+      "ios": "interface FastEthernet0/1\n switchport mode access\n switchport access vlan 10",
+      "explanation": "Eindapparaten zitten op een access-poort binnen één VLAN; apparaten in verschillende VLAN's zien elkaars broadcast niet."
+    },
+    {
+      "id": "trunk-8021q",
+      "title": "802.1Q Trunk & Native VLAN",
+      "ccnaRef": "CCNA 2 · Module 3.4",
+      "ios": "interface GigabitEthernet0/1\n switchport mode trunk\n switchport trunk native vlan 99\n switchport trunk allowed vlan 10,20,99",
+      "explanation": "Een trunk draagt meerdere VLAN's tussen switches. Beide zijden moeten dezelfde Native VLAN en toegestane VLAN's gebruiken."
+    }
+  ]
+}
