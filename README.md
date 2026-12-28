@@ -2,8 +2,8 @@
 
 **Logical LAN-PLAN** is een interactieve, muisgestuurde casual microlearning-minigame voor netwerkplanning en -diagnose, ontworpen als los speelbare webapplicatie én als in-game overlay-module.
 
-> **Besloten repository — Alle rechten voorbehouden.**
-> Deze broncode is niet open source en mag niet zonder uitdrukkelijke toestemming van de eigenaar worden gekopieerd, verspreid of hergebruikt.
+> **Alle rechten voorbehouden (geen open source).**
+> Deze repository is openbaar deelbaar om in te zien, maar de broncode mag niet zonder uitdrukkelijke toestemming van de eigenaar worden gekopieerd, verspreid of commercieel hergebruikt.
 
 ## Inhoud & Spelopbouw
 - **24 campagnelevels** verspreid over **4 werelden** (6 levels per wereld, opgebouwd volgens zaagtandcurve & *Kishōtenketsu* met *worked examples* en bruglevels):
@@ -56,4 +56,4 @@ const overlay = await openLanPlan({
 ```
 
 ## Licentie
-**Alle rechten voorbehouden (UNLICENSED).** Deze repository is privé en geen open-sourcesoftware.
+**Alle rechten voorbehouden (UNLICENSED).** Deze code is geen open-sourcesoftware.
